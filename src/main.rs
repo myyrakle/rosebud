@@ -1,11 +1,14 @@
 mod assets;
 mod config;
 mod journal;
+// 공용 모델·화면 부품: 옮기는 중인 화면이 쓸 항목까지 미리 둔다(모든 화면이 옮겨지면 이 허용을 뺀다).
+#[allow(dead_code)]
 mod model;
 mod ops;
 mod pages;
 mod router;
 mod session;
+#[allow(dead_code)]
 mod ui;
 
 use std::{net::SocketAddr, sync::Arc, time::Duration};

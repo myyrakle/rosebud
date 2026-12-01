@@ -201,6 +201,7 @@ pub async fn undo(state: &AppState, who: &Actor<'_>, id: &str) -> Result<Option<
 }
 
 /// WireGuard 키 한 쌍(공개, 개인). 개인 키는 저장하지 않는다.
+#[allow(dead_code)] // VPN 화면이 쓴다(옮기는 중)
 pub fn wg_keypair() -> (String, String) {
     use base64::{Engine, engine::general_purpose::STANDARD};
     let mut secret = [0u8; 32];

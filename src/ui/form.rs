@@ -7,6 +7,9 @@ use std::collections::HashMap;
 use askama::Template;
 use axum::response::Response;
 
+/// 입력 후보: (값, 설명, 고르면 비어 있는 다른 칸에 채울 (이름, 값)들).
+pub type Suggestion = (String, String, Vec<(String, String)>);
+
 #[derive(Clone, Default)]
 pub enum Kind {
     #[default]
@@ -28,7 +31,7 @@ pub struct Field {
     pub mono: bool,
     pub required: bool,
     /// 입력 후보(datalist): (값, 설명, 고르면 비어 있는 다른 칸에 채울 값들).
-    pub suggestions: Vec<(String, String, Vec<(String, String)>)>,
+    pub suggestions: Vec<Suggestion>,
     pub hint: String,
 }
 
@@ -81,7 +84,7 @@ impl Field {
         self.hint = h.into();
         self
     }
-    pub fn suggest(mut self, s: Vec<(String, String, Vec<(String, String)>)>) -> Self {
+    pub fn suggest(mut self, s: Vec<Suggestion>) -> Self {
         self.suggestions = s;
         self
     }

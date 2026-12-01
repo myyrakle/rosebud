@@ -66,8 +66,8 @@ impl Item {
         let body = c.body.as_object();
         let mut diff = Vec::new();
         let mut summary = String::new();
-        if (c.method == "PATCH" || c.method == "POST") && body.is_some() && !c.before.is_null() {
-            for (k, v) in body.unwrap() {
+        if let Some(body) = body.filter(|_| (c.method == "PATCH" || c.method == "POST") && !c.before.is_null()) {
+            for (k, v) in body {
                 if k != ".id" {
                     diff.push((k.clone(), show(k, c.before.get(k)), show(k, Some(v))));
                 }
