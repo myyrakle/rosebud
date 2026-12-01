@@ -1,0 +1,7 @@
+<div id="{{ r.dom_id() }}" class="wan-rate tabular-nums"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <div class="flex justify-end gap-4">
+    <span class="wan-num"><span class="text-chart-1">↓</span> {{ r.down }}</span>
+    <span class="wan-num"><span class="text-chart-2">↑</span> {{ r.up }}</span>
+  </div>
+  <div class="grid gap-[3px]">{{ r.down_bar }}{{ r.up_bar }}</div>
+</div>

@@ -60,6 +60,36 @@
   "dynamic": "false"
  },
  {
+  ".id": "*14",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "9.9.9.10",
+  "distance": "5",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default wan5 (prio 5)",
+  "active": "false",
+  "inactive": "true",
+  "disabled": "false",
+  "immediate-gw": "",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*15",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "208.67.222.222",
+  "distance": "6",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default wan6 (prio 6)",
+  "active": "false",
+  "inactive": "false",
+  "disabled": "true",
+  "immediate-gw": "",
+  "dynamic": "false"
+ },
+ {
   ".id": "*20",
   "dst-address": "0.0.0.0/0",
   "routing-table": "main",

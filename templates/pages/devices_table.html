@@ -1,0 +1,55 @@
+<div id="dev-body" class="card py-0 overflow-x-auto">
+  <div hidden hx-get="/devices/frag" hx-include="#dev-search" hx-trigger="every 15s" hx-target="#dev-body" hx-swap="outerHTML"></div>
+  <table class="table">
+    <thead><tr><th class="dev-col-icon"></th><th>이름</th><th>IP</th><th>MAC</th><th>IP 할당</th><th>마지막 응답</th><th class="dev-col-menu"></th></tr></thead>
+    <tbody>
+    {% for d in rows %}
+    <tr{% if d.disabled %} class="opacity-50"{% endif %}>
+      <td>{{ crate::ui::c::device_icon(d.kind, d.online, d.is_blocked(), "") }}</td>
+      <td>
+        {% if d.id.is_some() %}
+        <button type="button" class="dev-name text-left font-medium" hx-get="/devices/dialog/rename?id={{ d.id_q() }}" hx-target="#modal">
+          {% if !d.shown().is_empty() %}{{ d.shown() }}{% else %}<span class="text-muted-foreground">이름 없음</span>{% endif %}
+        </button>
+        {% else %}
+        <div class="font-medium">{% if !d.name.is_empty() %}{{ d.name }}{% else %}<span class="text-muted-foreground">이름 없음</span>{% endif %}</div>
+        {% endif %}
+        <div class="text-xs text-muted-foreground">{{ d.sub() }}</div>
+      </td>
+      <td class="font-mono text-xs">{{ d.ip }}</td>
+      <td class="font-mono text-xs text-muted-foreground">{{ d.mac }}</td>
+      <td>
+        <div class="flex items-center gap-1">
+          {% if d.manual %}<span class="text-muted-foreground">기기에서 직접 설정</span>{% else if d.fixed %}<span class="badge outline">고정</span>{% else %}<span class="text-muted-foreground">자동</span>{% endif %}
+          {% if d.is_blocked() %}{{ crate::ui::c::badge("bad", "차단") }}{% endif %}
+        </div>
+      </td>
+      <td class="text-muted-foreground">{{ d.seen() }}</td>
+      <td class="text-right">
+        <details class="menu">
+          <summary class="btn ghost icon-only sm" aria-label="더보기">{{ crate::ui::c::icon("ellipsis", "") }}</summary>
+          <div class="menu-items dev-menu">
+            {% if d.id.is_some() %}
+            <button type="button" hx-get="/devices/dialog/rename?id={{ d.id_q() }}" hx-target="#modal">이름 바꾸기</button>
+            <button type="button" hx-get="/devices/dialog/fix?id={{ d.id_q() }}" hx-target="#modal">{% if d.fixed %}IP 변경{% else %}IP 고정{% endif %}</button>
+            {% endif %}
+            {% if d.is_blocked() %}
+            <button type="button" hx-post="/devices/block" hx-vals="{{ d.block_vals() }}" hx-swap="none">차단 해제</button>
+            {% else %}
+            <button type="button" class="danger" hx-post="/devices/block" hx-vals="{{ d.block_vals() }}" hx-swap="none"
+              hx-confirm="{{ d.block_title() }}" data-confirm-message="{{ d.block_message() }}" data-confirm-ok="차단" data-danger>인터넷 차단</button>
+            {% endif %}
+            {% if d.id.is_some() %}
+            <hr>
+            <button type="button" class="danger" hx-post="/devices/remove" hx-vals="{{ d.remove_vals() }}" hx-swap="none"
+              hx-confirm="{{ d.remove_title() }}" data-confirm-message="고정 IP 예약과 이름이 함께 지워집니다." data-confirm-ok="삭제" data-danger>임대 삭제</button>
+            {% endif %}
+          </div>
+        </details>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if rows.is_empty() %}<div class="empty">해당하는 기기 없음</div>{% endif %}
+</div>

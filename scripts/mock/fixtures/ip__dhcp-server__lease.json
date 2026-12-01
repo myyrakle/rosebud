@@ -82,5 +82,61 @@
   "expires-after": "9m",
   "comment": "",
   "blocked": "false"
+ },
+ {
+  ".id": "*CE",
+  "address": "192.168.88.40",
+  "mac-address": "AA:00:00:00:00:07",
+  "host-name": "LG-webOS-TV",
+  "server": "defconf",
+  "status": "waiting",
+  "dynamic": "false",
+  "disabled": "true",
+  "last-seen": "3d2h",
+  "expires-after": "",
+  "comment": "회의실 TV",
+  "blocked": "false"
+ },
+ {
+  ".id": "*CF",
+  "address": "192.168.88.21",
+  "mac-address": "AA:00:00:00:00:08",
+  "host-name": "Jiwoo-iPhone",
+  "server": "defconf",
+  "status": "bound",
+  "dynamic": "true",
+  "disabled": "false",
+  "last-seen": "12s",
+  "expires-after": "9m",
+  "comment": "",
+  "blocked": "false"
+ },
+ {
+  ".id": "*D0",
+  "address": "192.168.88.50",
+  "mac-address": "AA:00:00:00:00:09",
+  "host-name": "colima",
+  "server": "defconf",
+  "status": "bound",
+  "dynamic": "true",
+  "disabled": "false",
+  "last-seen": "",
+  "expires-after": "9m",
+  "comment": "",
+  "blocked": "false"
+ },
+ {
+  ".id": "*D1",
+  "address": "192.168.88.60",
+  "mac-address": "AA:00:00:00:00:0A",
+  "host-name": "Old-ThinkPad-laptop",
+  "server": "defconf",
+  "status": "waiting",
+  "dynamic": "false",
+  "disabled": "false",
+  "last-seen": "",
+  "expires-after": "",
+  "comment": "예전 노트북",
+  "blocked": "false"
  }
 ]

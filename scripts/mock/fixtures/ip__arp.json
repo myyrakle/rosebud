@@ -52,5 +52,60 @@
   "complete": "true",
   "dynamic": "true",
   "disabled": "false"
+ },
+ {
+  ".id": "*6A",
+  "address": "192.168.88.21",
+  "mac-address": "AA:00:00:00:00:08",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*6B",
+  "address": "192.168.88.50",
+  "mac-address": "AA:00:00:00:00:09",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*6C",
+  "address": "192.168.88.2",
+  "mac-address": "AA:00:00:00:00:10",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false",
+  "comment": "office-switch"
+ },
+ {
+  ".id": "*6D",
+  "address": "192.168.88.3",
+  "mac-address": "AA:00:00:00:00:11",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*6E",
+  "address": "192.168.88.4",
+  "mac-address": "AA:00:00:00:00:12",
+  "interface": "bridge",
+  "complete": "false",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*6F",
+  "address": "203.0.113.254",
+  "mac-address": "02:00:5E:00:00:01",
+  "interface": "ether1",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
  }
 ]

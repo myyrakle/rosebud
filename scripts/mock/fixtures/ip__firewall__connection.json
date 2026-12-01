@@ -1,0 +1,122 @@
+[
+ {
+  ".id": "*80",
+  "protocol": "tcp",
+  "src-address": "192.168.88.10:52344",
+  "dst-address": "198.51.100.200:443",
+  "orig-bytes": "18400000",
+  "repl-bytes": "912000000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*81",
+  "protocol": "tcp",
+  "src-address": "192.168.88.10:52345",
+  "dst-address": "203.0.113.80:443",
+  "orig-bytes": "2100000",
+  "repl-bytes": "64000000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*82",
+  "protocol": "tcp",
+  "src-address": "192.168.88.12:40112",
+  "dst-address": "192.0.2.15:443",
+  "orig-bytes": "420000000",
+  "repl-bytes": "35000000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*83",
+  "protocol": "tcp",
+  "src-address": "192.168.88.11:60001",
+  "dst-address": "198.51.100.9:443",
+  "orig-bytes": "3200000",
+  "repl-bytes": "48000000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*84",
+  "protocol": "tcp",
+  "src-address": "192.168.88.15:51000",
+  "dst-address": "203.0.113.33:443",
+  "orig-bytes": "1000000",
+  "repl-bytes": "210000000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*85",
+  "protocol": "udp",
+  "src-address": "192.168.88.1:5353",
+  "dst-address": "192.0.2.53:53",
+  "orig-bytes": "820000",
+  "repl-bytes": "1640000",
+  "tcp-state": "",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*86",
+  "protocol": "tcp",
+  "src-address": "192.168.88.77:33333",
+  "dst-address": "203.0.113.90:80",
+  "orig-bytes": "120000",
+  "repl-bytes": "900000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*87",
+  "protocol": "tcp",
+  "src-address": "192.168.88.50:44100",
+  "dst-address": "192.0.2.77:443",
+  "orig-bytes": "600000",
+  "repl-bytes": "9800000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*88",
+  "protocol": "udp",
+  "src-address": "10.200.0.5:51820",
+  "dst-address": "192.168.88.12:22",
+  "orig-bytes": "5000000",
+  "repl-bytes": "5000000",
+  "tcp-state": "",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ },
+ {
+  ".id": "*89",
+  "protocol": "tcp",
+  "src-address": "192.168.88.13:9100",
+  "dst-address": "192.168.88.10:631",
+  "orig-bytes": "12000",
+  "repl-bytes": "4000",
+  "tcp-state": "established",
+  "timeout": "23h59m",
+  "assured": "true",
+  "connection-mark": ""
+ }
+]

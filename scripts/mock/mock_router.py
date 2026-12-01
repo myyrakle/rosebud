@@ -136,6 +136,11 @@ class H(BaseHTTPRequestHandler):
             at = next((i for i, x in enumerate(rest) if x[".id"] == dest), len(rest))
             DB[table] = rest[:at] + items + rest[at:]
             return self.out(200, [])
+        if p == "ip/dhcp-server/lease/make-static":
+            _, rec = self.find("ip/dhcp-server/lease/" + str(b.get(".id", "")))
+            if rec:
+                rec["dynamic"] = "false"
+            return self.out(200, [])
         if p.endswith("/print"):
             return self.out(200, DB.get(p[:-6], []))
         if p == "ping":
