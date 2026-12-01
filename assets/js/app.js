@@ -134,6 +134,20 @@
     if (t) return $('.sidebar').classList.toggle('open')
     t = e.target.closest('[data-close]')
     if (t) { var dlg = t.closest('dialog'); if (dlg) dlg.close(); return }
+    t = e.target.closest('[data-download]')
+    if (t) {
+      // 화면에 있는 텍스트로 브라우저가 바로 파일을 만든다(서버에 다시 요청하지 않는다).
+      var node = $(t.dataset.download)
+      var url = URL.createObjectURL(new Blob([node.value || node.textContent], { type: 'text/plain;charset=utf-8' }))
+      var a = document.createElement('a')
+      a.href = url
+      a.download = t.dataset.filename || 'download.txt'
+      document.body.appendChild(a)
+      a.click()
+      a.remove()
+      setTimeout(function () { URL.revokeObjectURL(url) }, 1000)
+      return
+    }
     t = e.target.closest('[data-copy]')
     if (t) {
       var src = t.dataset.copy.charAt(0) === '#' ? ($(t.dataset.copy).value || $(t.dataset.copy).textContent) : t.dataset.copy

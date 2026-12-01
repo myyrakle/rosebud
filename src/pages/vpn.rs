@@ -1,20 +1,16 @@
 //! VPN: WireGuard 인터페이스별 피어 목록, 피어별 데이터, 피어 추가(키 생성 + 클라이언트 설정 파일)·수정·삭제·켜고 끄기.
 //! 피어 목록은 10초마다 조각(`/vpn/live`)으로 다시 받는다.
-//! 새 피어의 개인키는 서버에서 만들어 설정 창에 한 번만 보여 준다. 디스크·변경 기록·로그에는 남기지 않고,
-//! "파일로 저장" 링크를 위해 그 세션 메모리에만 10분 동안 둔다.
+//! 새 피어의 개인키는 서버에서 만들어 설정 창에 한 번만 보여 준다. 서버 메모리·디스크·변경 기록·로그 어디에도 남기지 않는다.
+//! "파일로 저장"은 브라우저가 화면의 설정 텍스트로 바로 파일을 만든다(app.js data-download).
 
-use std::{
-    collections::HashMap,
-    sync::{Arc, LazyLock, Mutex},
-    time::{Duration, Instant},
-};
+use std::{collections::HashMap, sync::Arc};
 
 use askama::Template;
 use axum::{
     Form, Router,
     body::Body,
     extract::{Path, Query},
-    http::{HeaderValue, Method, StatusCode, header},
+    http::{HeaderValue, Method, header},
     response::{IntoResponse, Response},
     routing::{get, post},
 };
@@ -42,7 +38,6 @@ pub fn routes() -> Router<Arc<AppState>> {
         .route("/vpn/edit/{id}", post(edit))
         .route("/vpn/delete/{id}", post(remove))
         .route("/vpn/toggle/{id}", post(toggle))
-        .route("/vpn/conf/{token}", get(download))
 }
 
 const SERIES: [(&str, &str); 2] = [("받음", "var(--chart-1)"), ("보냄", "var(--chart-2)")];
@@ -137,7 +132,7 @@ struct View {
 struct Conf {
     name: String,
     text: String,
-    token: String,
+    file: String,
 }
 
 fn hint(p: &Row) -> String {
@@ -203,38 +198,6 @@ fn file_name(name: &str) -> String {
         })
         .collect();
     format!("{safe}.conf")
-}
-
-// ---------- 설정 파일 임시 보관(내려받기용, 메모리에만) ----------
-
-const CONF_TTL: Duration = Duration::from_secs(10 * 60);
-
-struct Held {
-    sid: String,
-    name: String,
-    text: String,
-    at: Instant,
-}
-
-static HELD: LazyLock<Mutex<HashMap<String, Held>>> = LazyLock::new(Mutex::default);
-
-fn hold(sid: &str, name: &str, text: &str) -> String {
-    use base64::{Engine, engine::general_purpose::URL_SAFE_NO_PAD};
-    let mut raw = [0u8; 18];
-    getrandom::fill(&mut raw).expect("난수를 만들 수 없음");
-    let token = URL_SAFE_NO_PAD.encode(raw);
-    let mut held = HELD.lock().unwrap_or_else(|e| e.into_inner());
-    held.retain(|_, h| h.at.elapsed() < CONF_TTL);
-    held.insert(
-        token.clone(),
-        Held {
-            sid: sid.into(),
-            name: name.into(),
-            text: text.into(),
-            at: Instant::now(),
-        },
-    );
-    token
 }
 
 // ---------- 화면 ----------
@@ -370,8 +333,8 @@ async fn add(ctx: Ctx, Query(q): Query<ItfQuery>, Form(form): Form<HashMap<Strin
         &val(&form, "routes"),
     );
     let name = if name.is_empty() { "peer".to_string() } else { name };
-    let token = hold(&ctx.sid, &name, &text);
-    let html = match (Conf { name, text, token }).render() {
+    let file = file_name(&name);
+    let html = match (Conf { name, text, file }).render() {
         Ok(h) => h,
         Err(e) => return ui::failed(&label, UiError(format!("템플릿 오류: {e}"))),
     };
@@ -383,37 +346,6 @@ async fn add(ctx: Ctx, Query(q): Query<ItfQuery>, Form(form): Form<HashMap<Strin
     h.insert("hx-reswap", HeaderValue::from_static("innerHTML"));
     h.insert(header::CONTENT_TYPE, HeaderValue::from_static("text/html; charset=utf-8"));
     h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    r
-}
-
-async fn download(ctx: Ctx, Path(token): Path<String>) -> Response {
-    let found = {
-        let held = HELD.lock().unwrap_or_else(|e| e.into_inner());
-        held.get(&token)
-            .filter(|h| h.sid == ctx.sid && h.at.elapsed() < CONF_TTL)
-            .map(|h| (h.name.clone(), h.text.clone()))
-    };
-    let Some((name, text)) = found else {
-        return (
-            StatusCode::NOT_FOUND,
-            "설정 파일이 만료되었습니다. 개인키는 다시 받을 수 없으니 피어를 새로 추가하세요.",
-        )
-            .into_response();
-    };
-    let file = file_name(&name);
-    let ascii = if file.is_ascii() {
-        file.clone()
-    } else {
-        "wireguard.conf".to_string()
-    };
-    let disposition = format!("attachment; filename=\"{ascii}\"; filename*=UTF-8''{}", ui::urlenc(&file));
-    let mut r = text.into_response();
-    let h = r.headers_mut();
-    h.insert(header::CONTENT_TYPE, HeaderValue::from_static("text/plain; charset=utf-8"));
-    h.insert(header::CACHE_CONTROL, HeaderValue::from_static("no-store"));
-    if let Ok(v) = HeaderValue::from_str(&disposition) {
-        h.insert(header::CONTENT_DISPOSITION, v);
-    }
     r
 }
 
