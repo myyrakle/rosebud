@@ -1,16 +1,22 @@
-mod api;
 mod assets;
 mod config;
 mod journal;
+mod model;
+mod ops;
+mod pages;
 mod router;
 mod session;
+mod ui;
 
 use std::{net::SocketAddr, sync::Arc, time::Duration};
 
 use axum::{
     Router as Http,
     extract::DefaultBodyLimit,
-    routing::{any, get, post},
+    http::{HeaderValue, header},
+    middleware::{self, Next},
+    response::Response,
+    routing::get,
 };
 
 use config::Config;
@@ -27,6 +33,8 @@ pub struct AppState {
 
 #[tokio::main]
 async fn main() {
+    // TLS 암호 구현은 ring 하나만 쓴다(aws-lc 보다 바이너리가 작다).
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let cfg = Config::load();
     let journal = Journal::open(&cfg.data_dir).unwrap_or_else(|e| panic!("DATA_DIR({}) 를 쓸 수 없음: {e}", cfg.data_dir.display()));
     let extra_ca = cfg.router_ca_file.as_ref().map(|path| {
@@ -50,16 +58,11 @@ async fn main() {
     });
 
     let app = Http::new()
-        .route("/healthz", get(api::healthz))
-        .route("/_local/login", post(api::login))
-        .route("/_local/logout", post(api::logout))
-        .route("/_local/session", get(api::session_info))
-        .route("/_local/changes", get(api::changes))
-        .route("/_local/undo", post(api::undo))
-        .route("/_local/wg-keypair", post(api::wg_keypair))
-        .route("/_local/{*rest}", any(api::not_found_api))
-        .route("/api/{*rest}", any(api::proxy))
-        .fallback(api::web)
+        .route("/healthz", get(|| async { "ok" }))
+        .route("/static/{*path}", get(assets::serve))
+        .merge(pages::routes())
+        .layer(middleware::from_fn(security_headers))
+        .layer(tower_http::compression::CompressionLayer::new())
         .layer(DefaultBodyLimit::max(1_000_000))
         .with_state(state.clone());
 
@@ -74,4 +77,15 @@ async fn main() {
         })
         .await
         .expect("서버 오류");
+}
+
+/// 모든 응답에 붙이는 보안 헤더. CSP 로 외부 리소스 로드를 막는다.
+async fn security_headers(req: axum::extract::Request, next: Next) -> Response {
+    let mut res = next.run(req).await;
+    let h = res.headers_mut();
+    h.insert(header::CONTENT_SECURITY_POLICY, HeaderValue::from_static(assets::CSP));
+    h.insert(header::X_CONTENT_TYPE_OPTIONS, HeaderValue::from_static("nosniff"));
+    h.insert(header::X_FRAME_OPTIONS, HeaderValue::from_static("DENY"));
+    h.insert(header::REFERRER_POLICY, HeaderValue::from_static("same-origin"));
+    res
 }

@@ -29,6 +29,8 @@ pub struct Entry {
 pub struct Journal {
     file: PathBuf,
     lock: Mutex<()>,
+    /// 되돌리는 중인 기록 id. 같은 기록을 두 요청이 동시에 되돌리지 않게 먼저 차지한다.
+    undoing: std::sync::Mutex<std::collections::HashSet<String>>,
 }
 
 impl Journal {
@@ -37,7 +39,17 @@ impl Journal {
         Ok(Self {
             file: dir.join("changes.jsonl"),
             lock: Mutex::new(()),
+            undoing: Default::default(),
         })
+    }
+
+    /// 되돌리기를 시작할 때 기록을 차지한다. 이미 누가 되돌리는 중이면 false.
+    pub fn claim(&self, id: &str) -> bool {
+        self.undoing.lock().unwrap().insert(id.to_string())
+    }
+
+    pub fn release(&self, id: &str) {
+        self.undoing.lock().unwrap().remove(id);
     }
 
     pub async fn read(&self) -> std::io::Result<Vec<Entry>> {

@@ -1,0 +1,11 @@
+[
+ {
+  ".id": "*60",
+  "interface": "wan5",
+  "status": "bound",
+  "address": "198.51.100.88/24",
+  "gateway": "198.51.100.1",
+  "disabled": "false",
+  "dynamic": "false"
+ }
+]

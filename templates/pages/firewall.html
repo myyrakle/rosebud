@@ -1,0 +1,53 @@
+{% extends "layout.html" %}
+{% block title %}방화벽{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/pages/firewall.css">
+<div class="page-head">
+  <div class="row">
+    <h1>방화벽</h1>
+    <div class="flex-1"></div>
+    <a href="{{ raw_href }}" class="btn outline">{{ crate::ui::c::icon("wrench", "") }}고급 편집</a>
+  </div>
+  <p>규칙은 위에서부터 차례로 검사하고, 처음 맞는 규칙의 동작을 따릅니다. 끄면 지우지 않고 잠시 멈춥니다.</p>
+</div>
+<div class="tabs" role="tablist">
+  <a role="tab" href="/firewall?tab=filter" aria-selected="{{ tab == "filter" }}">허용·차단 {{ counts[0] }}</a>
+  <a role="tab" href="/firewall?tab=nat" aria-selected="{{ tab == "nat" }}">주소 변환 {{ counts[1] }}</a>
+  <a role="tab" href="/firewall?tab=mangle" aria-selected="{{ tab == "mangle" }}">표시 규칙 {{ counts[2] }}</a>
+  <a role="tab" href="/firewall?tab=lists" aria-selected="{{ tab == "lists" }}">주소 목록 {{ counts[3] }}</a>
+</div>
+
+{% if tab != "lists" %}
+{% for ch in chains %}
+<section class="section">
+  <div class="section-head"><h2>{{ ch.title }}</h2><span class="font-mono text-xs text-muted-foreground">{{ ch.code }}</span></div>
+  {% include "pages/firewall_rules.html" %}
+</section>
+{% endfor %}
+{% else %}
+<div class="mt-6 flex justify-end">
+  <button type="button" class="btn" hx-get="/firewall/dialog/addr" hx-target="#modal">{{ crate::ui::c::icon("plus", "") }}주소 추가</button>
+</div>
+{% for (name, items) in lists %}
+<section class="section">
+  <div class="section-head"><h2>{{ name }}</h2>{{ crate::ui::c::badge("idle", items.len().to_string().as_str()) }}</div>
+  <div class="card py-0">
+    <div class="divide-y">
+      {% for a in items %}
+      <div class="flex items-center gap-4 px-4 py-2.5 text-sm{% if a.disabled %} opacity-50{% endif %}">
+        <span class="fw-addr">{{ a.address }}</span>
+        <span class="flex-1 truncate text-muted-foreground">{{ a.comment }}</span>
+        {% if a.dynamic %}{{ crate::ui::c::badge("idle", "자동") }}
+        {% else %}
+        <button type="button" class="btn ghost icon-only sm" aria-label="삭제" hx-post="/firewall/addr/delete" hx-vals="{{ a.vals }}" hx-swap="none"
+          {% if a.guarded %}hx-confirm="{{ a.address }} 삭제" data-confirm-message="관리자 원격 접속 허용 목록입니다. 지우면 이 주소에서 라우터에 원격으로 접속할 수 없습니다." data-confirm-ok="삭제" data-danger{% endif %}>{{ crate::ui::c::icon("x", "") }}</button>
+        {% endif %}
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+{% endfor %}
+{% if lists.is_empty() %}<div class="card mt-6"><div class="empty">주소 목록 없음</div></div>{% endif %}
+{% endif %}
+{% endblock %}

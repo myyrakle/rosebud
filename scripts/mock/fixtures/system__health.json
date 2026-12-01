@@ -1,0 +1,14 @@
+[
+ {
+  ".id": "*1",
+  "name": "cpu-temperature",
+  "value": "47",
+  "type": "C"
+ },
+ {
+  ".id": "*2",
+  "name": "board-temperature1",
+  "value": "39",
+  "type": "C"
+ }
+]

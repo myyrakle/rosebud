@@ -1,0 +1,11 @@
+<dialog class="modal wide">
+  <div class="modal-body">
+    <h2>{{ name }} 클라이언트 설정</h2>
+    <pre id="wg-conf" class="wg-conf">{{ text }}</pre>
+    <div class="modal-foot">
+      <button type="button" class="btn outline" data-download="#wg-conf" data-filename="{{ file }}">{{ crate::ui::c::icon("download", "") }}파일로 저장</button>
+      <button type="button" class="btn outline" data-copy="#wg-conf">{{ crate::ui::c::icon("copy", "") }}복사</button>
+      <button type="button" class="btn" data-close>닫기</button>
+    </div>
+  </div>
+</dialog>

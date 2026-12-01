@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+{% block body %}
+<div class="shell" hx-boost="true">
+  <aside class="sidebar">
+    <div class="sidebar-head">
+      {{ crate::ui::c::logo("logo") }}
+      <div class="flex min-w-0 items-center gap-1.5 text-xs text-muted-foreground">
+        <span class="size-1.5 shrink-0 rounded-full {% if shell.connected %}bg-ok{% else %}bg-bad{% endif %}"></span>
+        <span class="truncate font-medium text-foreground">{{ shell.identity }}</span>
+        <span class="truncate">· {{ shell.board }}</span>
+      </div>
+    </div>
+    <nav class="sidebar-nav">
+      <div class="sidebar-group grid gap-0.5">
+        {% for it in shell.nav_main() %}
+        <a class="nav-item" href="{{ it.href }}"{% if shell.is_active(it.href) %} aria-current="page"{% endif %}>{{ crate::ui::c::icon(it.icon, "") }}<span>{{ it.label }}</span></a>
+        {% endfor %}
+      </div>
+      <div class="sidebar-group grid gap-0.5">
+        <div class="sidebar-label">관리</div>
+        {% for it in shell.nav_more() %}
+        <a class="nav-item" href="{{ it.href }}"{% if shell.is_active(it.href) %} aria-current="page"{% endif %}>{{ crate::ui::c::icon(it.icon, "") }}<span>{{ it.label }}</span></a>
+        {% endfor %}
+      </div>
+    </nav>
+    <div class="sidebar-foot">
+      <div class="flex items-center gap-2.5 rounded-lg border bg-card px-2.5 py-2">
+        {{ crate::ui::c::avatar(shell.user, true, "sm") }}
+        <div class="min-w-0 flex-1">
+          <div class="truncate text-[13px] font-semibold text-foreground">{{ shell.user }}</div>
+          <div class="truncate text-[11px] text-muted-foreground">라우터 계정</div>
+        </div>
+        <button type="button" class="btn ghost icon-only" aria-label="로그아웃" title="로그아웃"
+          hx-post="/logout" hx-confirm="로그아웃할까요?" data-confirm-ok="로그아웃">{{ crate::ui::c::icon("log-out", "") }}</button>
+      </div>
+      <div class="theme-switch" role="radiogroup" aria-label="화면 테마">
+        <button type="button" role="radio" data-theme-set="system">{{ crate::ui::c::icon("monitor-cog", "size-3.5") }}시스템</button>
+        <button type="button" role="radio" data-theme-set="light">{{ crate::ui::c::icon("sun", "size-3.5") }}라이트</button>
+        <button type="button" role="radio" data-theme-set="dark">{{ crate::ui::c::icon("moon", "size-3.5") }}다크</button>
+      </div>
+    </div>
+  </aside>
+  <div class="main">
+    <header class="mobile-bar">
+      <button type="button" class="btn ghost icon-only" data-sidebar-toggle aria-label="메뉴">{{ crate::ui::c::icon("panel-left", "") }}</button>
+      <span class="font-semibold">{{ shell.identity }}</span>
+    </header>
+    <div id="content" class="content">
+{% block content %}{% endblock %}
+    </div>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,46 @@
+{% extends "layout.html" %}
+{% block title %}포트포워딩{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/pages/ports.css">
+<div class="page-head">
+  <div class="row"><h1>포트포워딩</h1>{{ crate::ui::c::badge("", count().as_str()) }}<div class="flex-1"></div>
+    <button type="button" class="btn" hx-get="/ports/dialog/add" hx-target="#modal" hx-swap="innerHTML">{{ crate::ui::c::icon("plus", "") }}규칙 추가</button></div>
+  <p>인터넷에서 라우터의 특정 포트로 들어온 접속을 내부 기기로 넘겨줍니다. 외부에서 사무실 서버에 접속할 때 씁니다.</p>
+</div>
+<div class="card py-0">
+  <table class="table">
+    <thead><tr>
+      <th>이름</th><th>외부</th><th class="w-arrow"></th><th>내부</th><th>조건</th><th class="text-right">사용량</th><th>사용</th><th class="w-menu"></th>
+    </tr></thead>
+    <tbody>
+    {% for r in rules %}
+    <tr{% if r.disabled %} class="opacity-50"{% endif %}>
+      <td class="font-medium">{% if r.comment.is_empty() %}<span class="text-muted-foreground">이름 없음</span>{% else %}{{ r.comment }}{% endif %}</td>
+      <td class="font-mono text-xs">{{ r.outside }}</td>
+      <td>{{ crate::ui::c::icon("arrow-right", "size-3.5 text-muted-foreground") }}</td>
+      <td>
+        <div class="font-mono text-xs">{{ r.inside }}</div>
+        {% if !r.device.is_empty() %}<div class="text-xs text-muted-foreground">{{ r.device }}</div>{% endif %}
+      </td>
+      <td class="text-muted-foreground">{{ r.cond }}</td>
+      <td class="w-usage text-right text-muted-foreground tabular-nums">
+        {{ r.bytes_str }}
+        <div class="mt-1">{{ crate::ui::c::bar(r.bytes, max, false, "var(--chart-1)", "") }}</div>
+      </td>
+      <td>{{ crate::ui::c::toggle(!r.disabled, r.toggle_url().as_str(), "aria-label=\"사용\"") }}</td>
+      <td class="text-right">
+        <details class="menu"><summary class="btn ghost icon-only sm" aria-label="더보기">{{ crate::ui::c::icon("ellipsis", "") }}</summary>
+          <div class="menu-items">
+            <button type="button" hx-get="/ports/dialog/edit/{{ r.id }}" hx-target="#modal" hx-swap="innerHTML">수정</button>
+            <button type="button" class="danger" hx-post="/ports/delete/{{ r.id }}" hx-swap="none"
+              hx-confirm="{{ r.delete_title() }}" data-confirm-message="{{ r.delete_message }}" data-confirm-ok="삭제" data-danger>삭제</button>
+          </div>
+        </details>
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if rules.is_empty() %}<div class="empty">포트포워딩 규칙 없음</div>{% endif %}
+</div>
+{% endblock %}

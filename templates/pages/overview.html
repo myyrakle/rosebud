@@ -1,0 +1,11 @@
+{% extends "layout.html" %}
+{% block title %}개요{% endblock %}
+{% block content %}
+<div class="grid min-w-0 grid-cols-1 gap-4">
+  {{ status }}
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-2">
+    {{ traffic }}
+    {{ side }}
+  </section>
+</div>
+{% endblock %}

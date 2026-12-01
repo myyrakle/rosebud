@@ -49,9 +49,9 @@ rosebud 는 개발자 각자의 노트북 또는 라우터 컨테이너에서 �
 - 실행 환경: 개발자 Mac(arm64) 로컬 실행과 RouterOS 컨테이너(arm64/amd64) 두 가지. 같은 바이너리를 쓴다.
   라우터 관리 주소는 LAN 또는 팀 VPN 으로만 닿는다.
 - **외부 리소스 0건.** 라우터에 올라가는 구성 요소라, 실행 중에 라우터 REST 말고는 어디에도 접속하지 않는다
-  (CDN·외부 폰트·지도 타일·통계·오류 보고·업데이트 확인 금지). 화면 JS·CSS·폰트·아이콘은 전부 바이너리에 넣는다.
+  (CDN·외부 폰트·지도 타일·통계·오류 보고·업데이트 확인 금지). 화면 JS·CSS·아이콘은 전부 바이너리에 넣는다(글꼴은 OS 글꼴).
   화면 응답에 `Content-Security-Policy: default-src 'self'` 계열 헤더를 붙여 브라우저가 외부 로드를 막게 하고,
-  CI 가 빌드 결과물(HTML·CSS)에 외부 URL 로드가 있으면 실패시킨다. 의존성 다운로드는 빌드할 때만 한다.
+  CI 가 화면 파일(templates/, assets/)에 외부 URL 로드가 있으면 실패시킨다. 의존성 다운로드는 빌드할 때만 한다.
 - 인증: 사람마다 자기 RouterOS 계정으로 화면에서 로그인한다(공용 admin 금지, 변경 이력이 이름으로 남게).
   비밀번호는 서버 메모리의 세션에만 있고 디스크에 저장하지 않는다.
 - 장애 중에도 동작: 외부 서비스(ClickHouse, k8s API) 연결 실패가 앱 전체를 멈추게 하면 안 된다. 각 연동은 선택이고,
@@ -67,21 +67,22 @@ rosebud 는 개발자 각자의 노트북 또는 라우터 컨테이너에서 �
 
 사용자가 A 를 골랐다. 같은 바이너리를 나중에 서버 모드로 띄워 C 처럼 쓰는 길은 열어 둔다(v1 범위 아님).
 
-화면 방식 비교 (처음 결정: 1 → 기존 mikrotik-ui 화면을 옮기기로 하면서 3 으로 바꿈)
+화면 방식 비교 (결정: 1 — 한때 3 으로 바꿨다가 사용자가 1 로 되돌림)
 
 | 방법 | 내용 | 장단점 |
 |---|---|---|
-| 1. 서버 렌더링 HTML + htmx | Rust 템플릿으로 화면을 그리고 htmx 로 부분 갱신. 그래프만 작은 JS 라이브러리 파일 하나 | Node/npm 빌드 없음, Rust 툴체인 하나, 빠르게 뜸. 복잡한 편집형 화면은 손이 더 감(이 앱엔 거의 없음) |
+| **1. 서버 렌더링 HTML + htmx (선택)** | Rust 템플릿으로 화면을 그리고 htmx 로 부분 갱신. 그래프만 작은 JS 라이브러리 파일 하나 | Node/npm 빌드 없음, Rust 툴체인 하나, 빠르게 뜸. 복잡한 편집형 화면은 손이 더 감(이 앱엔 거의 없음) |
 | 2. 화면까지 Rust WASM(Leptos/Dioxus) | 전부 Rust | 생태계 작고 그래프는 결국 JS 연동, 빌드 복잡 |
-| **3. Rust 백엔드 + React (선택)** | 이미 만든 mikrotik-ui 화면(React 19·Vite·shadcn/ui·Tailwind 4·TanStack Query·Recharts, 11개 페이지)을 그대로 쓴다 | Node 는 빌드할 때만 필요하고 결과물은 바이너리 하나. 완성된 화면·디자인 체계를 버리지 않는다 |
+| 3. Rust 백엔드 + React | 이미 만든 mikrotik-ui 화면(React 19·Vite·shadcn/ui·Tailwind 4·TanStack Query·Recharts, 11개 페이지)을 그대로 쓴다 | Node 는 빌드할 때만 필요하고 결과물은 바이너리 하나. 완성된 화면·디자인 체계를 버리지 않는다 |
 
-1 을 골랐다가, 사내에서 먼저 만든 mikrotik-ui 의 화면을 rosebud 로 옮기기로 하면서 3 으로 바꿨다. 1 의 장점이던 "Node 빌드 없음" 보다
-이미 다듬어진 화면을 다시 만드는 비용이 훨씬 크다. mikrotik-ui 의 Node 서버(server.mjs)만 Rust 로 다시 썼다.
+사내에서 먼저 만든 mikrotik-ui(React) 화면을 옮기면서 잠시 3 으로 갔지만, 사용자가 "전부 Rust + htmx 로 재작성"(1)을 골랐다.
+mikrotik-ui 의 화면 11개를 기능·문구·레이아웃 그대로 서버 렌더링으로 다시 그렸다. 디자인 토큰·컴포넌트 모양(docs/DESIGN.md)은 유지하고,
+React 컴포넌트는 Rust 컴포넌트 함수(`src/ui/c.rs`)·askama 템플릿으로, Recharts 는 서버에서 그리는 SVG(`src/ui/chart.rs`)로 바꿨다.
 
 ## 5. 정해진 것 (사용자 결정)
 
 - 형태: 로컬 실행 앱(A). 레포: `myyrakle/rosebud`.
-- 서버: Rust. 화면: mikrotik-ui 에서 옮긴 React 앱(`web/`). 빌드한 화면은 서버 바이너리에 넣는다.
+- 전부 Rust. 화면은 서버 렌더링 HTML(askama) + htmx. React·Node 빌드는 쓰지 않는다.
 - 외부 리소스 0건(3 절).
 - 배포: 로컬 실행 + RouterOS 컨테이너.
 - 사용자: RouterOS 에 익숙하지 않은 사내 개발자.
@@ -96,9 +97,9 @@ rosebud 는 개발자 각자의 노트북 또는 라우터 컨테이너에서 �
 ```
 rosebud (단일 바이너리)
 ├─ HTTP 서버 (기본 127.0.0.1:8090, 컨테이너에서는 0.0.0.0)
-│   ├─ /                 React 화면(web/dist, 바이너리에 embed, SPA 폴백)
-│   ├─ /api/*            로그인한 사용자 계정으로 라우터 /rest/* 대리 호출, 쓰기는 변경 기록
-│   └─ /_local/*         로그인·세션·변경 기록·되돌리기·WireGuard 키 생성
+│   ├─ /<화면>            서버 렌더링 페이지(사이드바 링크는 hx-boost 로 body 만 교체)
+│   ├─ /<화면>/...        자동 갱신 조각(htmx polling)·입력 창·쓰기 동작(htmx POST → 변경 기록)
+│   └─ /static/*         CSS·JS(테마·모달·알림)·htmx·폰트 (바이너리에 embed)
 ├─ collectors
 │   ├─ routeros     REST API 폴링(기본 10초) + 필요 시 즉시 조회
 │   ├─ flows        (선택) ClickHouse 의 netflow/IPFIX 집계 조회
@@ -110,8 +111,9 @@ rosebud (단일 바이너리)
 
 - 서버: Rust. HTTP 는 axum, RouterOS REST 호출은 reqwest(rustls), 화면 내장은 rust-embed, 런타임 tokio.
   지금 변경 기록은 `$DATA_DIR/changes.jsonl`. 상태 이력·이벤트가 생기면 로컬 SQLite(rusqlite 번들)로 옮긴다.
-- 화면: React + Vite + shadcn/ui(Base UI) + Tailwind 4 + TanStack Query + Recharts. 토폴로지·출구 흐름 그래프도
-  npm 패키지로 넣어 번들에 포함한다(CDN 금지). 폰트는 Pretendard(동적 서브셋)·JetBrains Mono 를 번들에 넣는다.
+- 화면: askama 템플릿 + htmx 2(파일로 포함). 차트·회선 연결도는 서버가 SVG 로 그리고, 실시간 값은 조각을 주기적으로 다시 받는다.
+  시계열(트래픽·CPU)은 세션별 메모리 표본으로 쌓는다. JS 는 htmx 가 못 하는 작은 동작(테마·모달·확인 창·알림·복사)만 `assets/js/app.js` 에 둔다.
+  글꼴은 OS 글꼴을 쓰고(파일 없음), 아이콘은 lucide SVG 를 코드로 넣는다(`assets/NOTICE.md`).
 - 설정: 환경변수 또는 작업 디렉터리 `.env` — `ROUTER_URL`, `HOST`, `PORT`, `DATA_DIR`, 세션 만료, `COOKIE_SECURE`,
   `ROUTER_INSECURE_TLS`(라우터 자체 서명 인증서). 여러 장비 등록·선택 연동 설정이 필요해지면 설정 파일을 추가한다.
 - RouterOS 컨테이너: `scratch` 이미지에 정적 바이너리 하나. 라우터에는 이미지 tar 를 올려 설치할 수 있어 설치 때도 레지스트리가 필요 없다.
@@ -198,7 +200,8 @@ RouterOS 리소스를 아래 개념으로 묶는다. 각 개념은 근거가 된
 
 - 개념 모델·추론 규칙·점검 규칙은 RouterOS REST 응답 JSON 픽스처로 단위 테스트한다. 픽스처는 문서용 IP 대역으로 익명화한다.
 - 조치는 "실행될 명령 목록" 을 만드는 부분과 실제 호출 부분을 나눠, 명령 생성만 테스트한다. 실제 장비 테스트는 수동.
-- `cargo test` 로 서버 단위 테스트가 돈다. 화면은 `pnpm build`(타입 검사 포함)와 외부 리소스 검사(`scripts/check-offline.sh`)를 CI 에서 돈다.
+- `cargo test` 로 모델·도우미·템플릿 단위 테스트가 돈다(템플릿은 컴파일 때 검사된다). 외부 리소스 검사(`scripts/check-offline.sh`)를 CI 에서 돈다.
+- 개발·수동 확인은 가짜 RouterOS REST 서버(`scripts/mock/`, 익명화한 픽스처)로 한다.
 
 ## 7. 빌더에게 맡기는 것
 
@@ -209,7 +212,7 @@ RouterOS 리소스를 아래 개념으로 묶는다. 각 개념은 근거가 된
 
 ## 8. 단계
 
-0. **v0.0 이식 (완료)**: mikrotik-ui 화면을 `web/` 로 옮기고(회사 고유 정보 제거), Node 서버를 Rust 로 다시 씀.
+0. **v0.0 이식**: mikrotik-ui 의 화면 11개를 Rust 서버 렌더링 + htmx 로 다시 씀(회사 고유 정보 제거).
    로그인·대리 호출·변경 기록·되돌리기·WireGuard 키 생성까지 기존 기능 그대로.
 1. **v0.1 읽기 전용**: 장비 등록·로그인, 개념 모델, 상황판(6.4 중 RouterOS 만으로 되는 규칙), 출구 흐름·경로 추적, 회선/터널/기기/포트 화면.
 2. **v0.2 토폴로지 + 트래픽**: 토폴로지 그래프, 인터페이스 카운터 기반 처리량, ClickHouse 연동(선택), 보안 화면.

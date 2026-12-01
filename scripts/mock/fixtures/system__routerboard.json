@@ -1,0 +1,10 @@
+{
+ "routerboard": "true",
+ "board-name": "RB5009UG+S+",
+ "model": "RB5009UG+S+",
+ "serial-number": "HE90A1B2C3D",
+ "firmware-type": "70x0",
+ "factory-firmware": "7.0.5",
+ "current-firmware": "7.20.2",
+ "upgrade-firmware": "7.21.4"
+}

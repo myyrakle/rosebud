@@ -1,0 +1,159 @@
+[
+ {
+  ".id": "*1",
+  "name": "ether1",
+  "type": "ether",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:01",
+  "mtu": "1500",
+  "rx-byte": "1000000000",
+  "tx-byte": "100000000",
+  "comment": ""
+ },
+ {
+  ".id": "*2",
+  "name": "ether2",
+  "type": "ether",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:02",
+  "mtu": "1500",
+  "rx-byte": "2000000000",
+  "tx-byte": "200000000",
+  "comment": ""
+ },
+ {
+  ".id": "*3",
+  "name": "ether3",
+  "type": "ether",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:03",
+  "mtu": "1500",
+  "rx-byte": "3000000000",
+  "tx-byte": "300000000",
+  "comment": ""
+ },
+ {
+  ".id": "*4",
+  "name": "ether4",
+  "type": "ether",
+  "running": "false",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:04",
+  "mtu": "1500",
+  "rx-byte": "4000000000",
+  "tx-byte": "400000000",
+  "comment": ""
+ },
+ {
+  ".id": "*5",
+  "name": "ether5",
+  "type": "ether",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:05",
+  "mtu": "1500",
+  "rx-byte": "5000000000",
+  "tx-byte": "500000000",
+  "comment": ""
+ },
+ {
+  ".id": "*6",
+  "name": "ether6",
+  "type": "ether",
+  "running": "false",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:06",
+  "mtu": "1500",
+  "rx-byte": "6000000000",
+  "tx-byte": "600000000",
+  "comment": ""
+ },
+ {
+  ".id": "*7",
+  "name": "ether7",
+  "type": "ether",
+  "running": "false",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:07",
+  "mtu": "1500",
+  "rx-byte": "7000000000",
+  "tx-byte": "700000000",
+  "comment": ""
+ },
+ {
+  ".id": "*8",
+  "name": "ether8",
+  "type": "ether",
+  "running": "false",
+  "disabled": "false",
+  "mac-address": "48:A9:8A:00:00:08",
+  "mtu": "1500",
+  "rx-byte": "8000000000",
+  "tx-byte": "800000000",
+  "comment": ""
+ },
+ {
+  ".id": "*wan2",
+  "name": "wan2",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:02"
+ },
+ {
+  ".id": "*wan3",
+  "name": "wan3",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:03"
+ },
+ {
+  ".id": "*wan4",
+  "name": "wan4",
+  "type": "macvlan",
+  "running": "false",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:04"
+ },
+ {
+  ".id": "*wan5",
+  "name": "wan5",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:05"
+ },
+ {
+  ".id": "*wan6",
+  "name": "wan6",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:06"
+ },
+ {
+  ".id": "*b",
+  "name": "bridge",
+  "type": "bridge",
+  "running": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*w1",
+  "name": "wg-servers",
+  "type": "wg",
+  "running": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*w2",
+  "name": "wg-team",
+  "type": "wg",
+  "running": "true",
+  "disabled": "false"
+ }
+]

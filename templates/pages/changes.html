@@ -1,0 +1,42 @@
+{% extends "layout.html" %}
+{% block title %}변경 기록{% endblock %}
+{% block content %}
+<div class="page-head"><div class="row"><h1>변경 기록</h1><span class="badge">{{ items.len() }}건</span></div>
+  <p>rosebud 에서 바꾼 설정이 이전 값과 함께 남습니다. 되돌리기도 새 기록으로 남습니다.</p></div>
+<div class="card py-0 overflow-x-auto">
+  <table class="table">
+    <thead><tr><th>시각</th><th>내용</th><th>대상</th><th>변경</th><th></th></tr></thead>
+    <tbody>
+    {% for c in items %}
+    <tr{% if c.undone %} class="opacity-50"{% endif %}>
+      <td class="whitespace-nowrap text-muted-foreground tabular-nums"><time data-local datetime="{{ c.ts }}">{{ c.ts }}</time></td>
+      <td>
+        <div class="flex flex-wrap items-center gap-1.5 font-medium">{{ c.title }}
+          {% if !c.ok %}{{ crate::ui::c::badge("bad", "실패") }}{% endif %}
+          {% if c.undone %}{{ crate::ui::c::badge("idle", "되돌림") }}{% endif %}
+        </div>
+        {% if !c.error.is_empty() %}<div class="text-xs text-bad">{{ c.error }}</div>{% endif %}
+      </td>
+      <td class="font-mono text-xs text-muted-foreground">{{ c.target }}</td>
+      <td style="max-width:28rem">
+        {% if !c.diff.is_empty() %}
+        <div class="grid gap-0.5">
+          {% for (k, before, after) in c.diff %}
+          <div class="font-mono text-xs break-all"><span class="text-muted-foreground">{{ k }}</span> <s class="text-muted-foreground">{{ before }}</s> → <b>{{ after }}</b></div>
+          {% endfor %}
+        </div>
+        {% else %}<span class="font-mono text-xs text-muted-foreground break-all">{{ c.summary }}</span>{% endif %}
+      </td>
+      <td class="text-right">
+        {% if c.undoable %}
+        <button class="btn outline sm" hx-post="/changes/undo" hx-vals='{"id":"{{ c.id }}"}' hx-swap="none"
+          hx-confirm="되돌리기" data-confirm-message="이 변경 이전 값으로 되돌립니다." data-confirm-ok="되돌리기">{{ crate::ui::c::icon("undo-2", "") }}되돌리기</button>
+        {% endif %}
+      </td>
+    </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% if items.is_empty() %}<div class="empty">아직 변경 없음</div>{% endif %}
+</div>
+{% endblock %}

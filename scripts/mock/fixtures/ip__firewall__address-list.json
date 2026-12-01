@@ -1,0 +1,93 @@
+[
+ {
+  ".id": "*30",
+  "list": "admin-allowed",
+  "address": "192.168.88.0/24",
+  "comment": "내부망",
+  "disabled": "false",
+  "dynamic": "false",
+  "creation-time": "2026-10-01 10:00:00"
+ },
+ {
+  ".id": "*31",
+  "list": "admin-allowed",
+  "address": "198.51.100.24",
+  "comment": "사무실",
+  "disabled": "false",
+  "dynamic": "false",
+  "creation-time": "2026-10-01 10:00:00"
+ },
+ {
+  ".id": "*32",
+  "list": "admin-allowed",
+  "address": "10.10.0.0/24",
+  "comment": "VPN",
+  "disabled": "true",
+  "dynamic": "false",
+  "creation-time": "2026-10-01 10:00:00"
+ },
+ {
+  ".id": "*33",
+  "list": "blocked",
+  "address": "203.0.113.66",
+  "comment": "SSH 무차별 대입",
+  "disabled": "false",
+  "dynamic": "false",
+  "creation-time": "2026-11-20 03:12:00"
+ },
+ {
+  ".id": "*34",
+  "list": "blocked",
+  "address": "198.51.100.0/28",
+  "comment": "",
+  "disabled": "false",
+  "dynamic": "false",
+  "creation-time": "2026-11-21 09:30:00"
+ },
+ {
+  ".id": "*35",
+  "list": "blocked",
+  "address": "203.0.113.91",
+  "comment": "",
+  "timeout": "23h41m",
+  "disabled": "false",
+  "dynamic": "true",
+  "creation-time": "2026-12-01 13:20:00"
+ },
+ {
+  ".id": "*36",
+  "list": "vpn-peers",
+  "address": "10.10.0.2",
+  "comment": "노트북",
+  "disabled": "false",
+  "dynamic": "false",
+  "creation-time": "2026-11-01 10:00:00"
+ },
+ {
+  ".id": "*70",
+  "list": "ui-blocked",
+  "address": "192.168.88.21",
+  "comment": "Jiwoo-iPhone",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-30 10:12:00"
+ },
+ {
+  ".id": "*71",
+  "list": "ui-blocked",
+  "address": "192.168.88.3",
+  "comment": "192.168.88.3",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-30 10:13:00"
+ },
+ {
+  ".id": "*72",
+  "list": "allowed-admin",
+  "address": "192.168.88.10",
+  "comment": "",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-01 09:00:00"
+ }
+]

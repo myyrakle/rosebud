@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block title %}로그인{% endblock %}
+{% block body %}
+<div class="grid place-items-center px-4" style="min-height:100svh">
+  <div class="w-full" style="max-width:380px">
+    <div class="mb-6 flex justify-center">{{ crate::ui::c::logo("logo-lg") }}</div>
+    <form class="card grid gap-5 rounded-2xl p-6" style="padding:28px" method="post" action="/login" hx-post="/login" hx-target="#login-error" hx-swap="innerHTML" hx-disabled-elt="find button">
+      <input type="hidden" name="next" value="{{ next }}">
+      <div>
+        <h1 class="text-xl font-bold tracking-tight">라우터 관리 로그인</h1>
+        <p class="mt-1 text-sm text-muted-foreground">MikroTik 라우터 계정으로 로그인합니다. 이 계정 권한으로 설정을 보고 바꿉니다.</p>
+      </div>
+      <div class="field">
+        <label class="label" for="user">사용자 이름</label>
+        <input class="input lg" id="user" name="user" autocomplete="username" value="admin" required>
+      </div>
+      <div class="field">
+        <label class="label" for="pass">비밀번호</label>
+        <input class="input lg" id="pass" name="pass" type="password" autocomplete="current-password" autofocus required>
+      </div>
+      <div id="login-error">{% if !error.is_empty() %}<div role="alert" class="rounded-lg bg-bad-soft px-3 py-2 text-sm text-bad">{{ error }}</div>{% endif %}</div>
+      <button type="submit" class="btn lg">{{ crate::ui::c::icon("lock-keyhole", "") }}로그인</button>
+    </form>
+    <p class="mt-4 text-center text-xs text-muted-foreground">{{ idle_minutes }}분 동안 아무 조작이 없으면 자동으로 로그아웃됩니다.</p>
+  </div>
+</div>
+{% endblock %}

@@ -1,0 +1,20 @@
+[
+ {
+  ".id": "*1",
+  "name": "defconf",
+  "interface": "bridge",
+  "address-pool": "default-dhcp",
+  "lease-time": "30m",
+  "disabled": "false",
+  "invalid": "false"
+ },
+ {
+  ".id": "*2",
+  "name": "guest",
+  "interface": "vlan-guest",
+  "address-pool": "guest-pool",
+  "lease-time": "1h",
+  "disabled": "false",
+  "invalid": "false"
+ }
+]

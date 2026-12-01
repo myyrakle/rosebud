@@ -1,0 +1,179 @@
+{% extends "layout.html" %}
+{% block title %}고급 설정{% endblock %}
+{% macro sections(s) %}
+<div class="grid gap-5">
+  {% for (sec, rows) in s.sections %}
+  <section class="fsec">
+    <h3>{{ sec.title() }}</h3>
+    <div class="grid gap-0.5" id="fields-{{ sec.key() }}">{% for r in rows %}{{ r.html() }}{% endfor %}</div>
+  </section>
+  {% endfor %}
+  {% if let Some(p) = s.picker %}{{ p.html() }}{% endif %}
+  {% if !s.status.is_empty() %}
+  <details class="status-box">
+    <summary>{{ crate::model::schema::Section::Status.title() }} · {{ s.status.len() }}개</summary>
+    <div class="grid gap-0.5 border-t py-2">
+      {% for st in s.status %}
+      <div class="status-row">
+        <div class="truncate text-muted-foreground" title="{{ st.key }}">{{ st.label }}</div>
+        <div class="break-all font-mono text-xs" style="line-height:20px">{{ st.value }}{% if !st.dur.is_empty() %}<span class="ml-2 font-sans text-muted-foreground">{{ st.dur }}</span>{% endif %}</div>
+      </div>
+      {% endfor %}
+    </div>
+  </details>
+  {% endif %}
+</div>
+{% endmacro %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/pages/raw.css">
+<script src="/static/js/pages/raw.js" defer></script>
+{% if let Some(cat) = catalog %}
+<div class="grid gap-7">
+  <div class="flex flex-wrap items-end gap-4">
+    <div class="min-w-0 flex-1">
+      <h1 class="text-2xl font-bold tracking-tight">고급 설정</h1>
+      <p class="mt-1 text-sm text-muted-foreground" style="max-width:42rem">RouterOS의 모든 설정 메뉴입니다. 각 메뉴에서 항목을 보고, 누르면 한국어 해석과 함께 하나하나 고칠 수 있습니다. 바꾼 내용은 변경 기록에서 되돌릴 수 있습니다.</p>
+    </div>
+    <div class="raw-search w-full">
+      {{ crate::ui::c::icon("search", "size-4") }}
+      <input class="input lg" type="search" name="q" value="{{ cat.q }}" autofocus autocomplete="off" placeholder="메뉴 찾기 (예: DNS, 포트, 경로)"
+        hx-get="/raw" hx-trigger="input changed delay:300ms, search" hx-target="#raw-catalog" hx-select="#raw-catalog" hx-swap="outerHTML" hx-push-url="true">
+    </div>
+  </div>
+  <div id="raw-catalog" class="grid gap-7">
+    {% for (g, gicon, items) in cat.groups %}
+    <section>
+      <h2 class="mb-3 flex items-center gap-2 text-base font-bold">{{ crate::ui::c::icon(gicon, "size-4 text-muted-foreground") }}{{ g }}</h2>
+      <div class="grid grid-cols-1 gap-2.5 sm:grid-cols-2 xl-cols-3">
+        {% for m in items %}
+        <a class="cat-card" href="/raw?path={{ m.path }}">
+          {{ crate::ui::c::tile(m.icon, "brand", "", m.title) }}
+          <div class="min-w-0 flex-1">
+            <div class="flex items-center gap-1.5 font-semibold">
+              <span class="truncate">{{ m.title }}</span>
+              {% if m.readonly %}<span class="ro-tag">보기 전용</span>{% endif %}
+              <span class="ml-auto chev">{{ crate::ui::c::icon("chevron-right", "size-4") }}</span>
+            </div>
+            {% if !m.hint.is_empty() %}<p class="cat-hint">{{ m.hint }}</p>{% endif %}
+            <div class="mt-1.5 font-mono text-[10.5px] text-faint2">/{{ m.path }}</div>
+          </div>
+        </a>
+        {% endfor %}
+      </div>
+    </section>
+    {% endfor %}
+    {% if cat.groups.is_empty() %}<div class="card"><div class="empty">찾는 메뉴 없음</div></div>{% endif %}
+  </div>
+</div>
+{% endif %}
+{% if let Some(v) = view %}
+<div class="min-w-0">
+  <nav class="mb-3 flex items-center gap-1 text-[13px] text-muted-foreground">
+    <a href="/raw" class="crumb">고급 설정</a>
+    {{ crate::ui::c::icon("chevron-right", "size-3.5") }}
+    <span>{{ v.menu.group }}</span>
+    {{ crate::ui::c::icon("chevron-right", "size-3.5") }}
+    <span class="text-foreground">{{ v.menu.title }}</span>
+  </nav>
+  <div class="mb-5 flex items-start gap-3.5">
+    {{ crate::ui::c::tile(v.icon, "brand", "lg", v.menu.title.as_str()) }}
+    <div class="min-w-0">
+      <div class="flex flex-wrap items-center gap-2">
+        <h1 class="text-2xl font-bold tracking-tight">{{ v.menu.title }}</h1>
+        <span class="badge outline font-mono font-normal">/{{ v.path }}</span>
+      </div>
+      {% if !v.hint.is_empty() %}<p class="mt-1 text-sm text-muted-foreground">{{ v.hint }}</p>{% endif %}
+    </div>
+  </div>
+
+  {% if let Some(e) = v.error %}
+  <div class="card error-card">
+    <div class="font-medium">불러오지 못했습니다</div>
+    <div class="mt-1 font-mono text-xs text-muted-foreground">{{ e }}</div>
+  </div>
+  {% endif %}
+
+  {% if let Some(s) = v.single %}
+  <form class="card py-0 gap-0" hx-post="/raw/save" hx-swap="none" data-raw-form>
+    <input type="hidden" name="path" value="{{ v.path }}">
+    <input type="hidden" name="mode" value="single">
+    <div class="p-3">{% call sections(s) %}{% endcall %}</div>
+    <div class="single-foot">
+      <span class="text-sm text-warn" data-dirty-count hidden></span>
+      <a class="btn ghost" href="{{ v.self_href }}" data-dirty-show hidden>되돌리기</a>
+      <button type="submit" class="btn" data-save disabled>저장</button>
+    </div>
+  </form>
+  {% endif %}
+
+  {% if let Some(l) = v.list %}
+  <div class="mb-3 flex flex-wrap items-center gap-2">
+    <input class="input" style="width:16rem" type="search" name="q" value="{{ l.q }}" autocomplete="off" placeholder="이 메뉴에서 검색"
+      hx-get="/raw" hx-vals='{"path":"{{ v.path }}"}' hx-trigger="input changed delay:300ms, search" hx-target="#raw-table" hx-select="#raw-table" hx-select-oob="#raw-count" hx-swap="outerHTML" hx-push-url="true">
+    <span id="raw-count" class="badge">{{ l.count }}</span>
+    <div class="flex-1"></div>
+    {% if l.can_add %}<a class="btn" href="{{ l.add_href }}">{{ crate::ui::c::icon("plus", "") }}추가</a>{% endif %}
+  </div>
+  <div id="raw-table" class="card py-0 overflow-x-auto raw-table" hx-target="#content" hx-select="#content" hx-swap="outerHTML show:none">
+    <table class="table">
+      <thead><tr>{% for c in l.cols %}<th>{{ c }}</th>{% endfor %}{% if l.has_toggle %}<th style="width:64px">사용</th>{% endif %}</tr></thead>
+      <tbody>
+      {% for r in l.rows %}
+      <tr{% if r.disabled %} class="opacity-50"{% endif %}>
+        {% for c in r.cells %}
+        <td class="cell" title="{{ c.title }}">{% if r.href.is_empty() %}<span class="cell-in">{{ c.html }}</span>{% else %}<a class="cell-in" href="{{ r.href }}">{{ c.html }}</a>{% endif %}</td>
+        {% endfor %}
+        {% if l.has_toggle %}<td>{% if let Some(t) = r.toggle %}{{ t }}{% endif %}</td>{% endif %}
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if l.rows.is_empty() %}<div class="empty">{{ l.empty }}</div>{% endif %}
+  </div>
+  {% endif %}
+
+  {% if let Some(sh) = v.sheet %}
+  <div class="raw-sheet-wrap" data-raw-sheet>
+    <a class="raw-sheet-backdrop" href="{{ sh.close_href }}" aria-label="닫기" data-sheet-close></a>
+    <form class="raw-sheet" role="dialog" aria-modal="true" hx-post="/raw/save" hx-swap="none" data-raw-form{% if sh.is_new %} data-new{% endif %}>
+      <input type="hidden" name="path" value="{{ v.path }}">
+      <input type="hidden" name="mode" value="{% if sh.is_new %}new{% else %}edit{% endif %}">
+      <input type="hidden" name="id" value="{{ sh.id }}">
+      <input type="hidden" name="name" value="{{ sh.name }}">
+      <input type="hidden" name="q" value="{% if let Some(l) = v.list %}{{ l.q }}{% endif %}">
+      <header class="raw-sheet-head">
+        <h2 class="flex flex-wrap items-center gap-2 text-lg font-semibold" style="padding-right:32px">{{ sh.title }}
+          {% if sh.dynamic %}{{ crate::ui::c::badge("idle", "자동 생성 · 수정 불가") }}{% endif %}
+          {% if sh.disabled %}{{ crate::ui::c::badge("warn", "사용 안 함") }}{% endif %}
+        </h2>
+        <p class="text-sm text-muted-foreground">{{ v.menu.title }} <span class="font-mono text-xs">{{ v.path }}</span></p>
+        <a class="btn ghost icon-only sm raw-sheet-x" href="{{ sh.close_href }}" aria-label="닫기">{{ crate::ui::c::icon("x", "") }}</a>
+      </header>
+      <div class="raw-sheet-body">
+        {% if sh.ro %}
+        <div class="grid gap-0.5">{% for r in sh.ro_rows %}{{ r.html() }}{% endfor %}</div>
+        {% else %}
+        {% call sections(sh.form) %}{% endcall %}
+        {% endif %}
+      </div>
+      <footer class="raw-sheet-foot">
+        {% if !sh.is_new && !sh.ro %}
+        <button type="button" class="btn ghost text-destructive" hx-post="/raw/delete" hx-swap="none"
+          hx-confirm="{{ sh.name }} 삭제" data-confirm-message="{{ v.menu.title }}에서 이 항목을 지웁니다. 변경 기록에서 되돌릴 수 있습니다." data-confirm-ok="삭제" data-danger>{{ crate::ui::c::icon("trash-2", "") }}삭제</button>
+        {% endif %}
+        <div class="flex-1"></div>
+        {% if sh.ro %}
+        <a class="btn outline" href="{{ sh.close_href }}">닫기</a>
+        {% else %}
+        <span class="text-sm text-warn" data-dirty-count hidden></span>
+        <a class="btn ghost" href="{{ sh.reset_href }}" data-dirty-show hidden>되돌리기</a>
+        <a class="btn outline" href="{{ sh.close_href }}">취소</a>
+        <button type="submit" class="btn" data-save{% if !sh.is_new %} disabled{% endif %}>{% if sh.is_new %}추가{% else %}저장{% endif %}</button>
+        {% endif %}
+      </footer>
+    </form>
+  </div>
+  {% endif %}
+</div>
+{% endif %}
+{% endblock %}

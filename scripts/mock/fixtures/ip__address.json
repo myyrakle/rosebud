@@ -1,0 +1,66 @@
+[
+ {
+  ".id": "*30",
+  "address": "203.0.113.10/24",
+  "network": "203.0.113.0",
+  "interface": "ether1",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*31",
+  "address": "198.51.100.21/24",
+  "network": "198.51.100.0",
+  "interface": "wan2",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*32",
+  "address": "198.51.100.37/24",
+  "network": "198.51.100.0",
+  "interface": "wan3",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*33",
+  "address": "192.0.2.44/24",
+  "network": "192.0.2.0",
+  "interface": "wan4",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*40",
+  "address": "192.168.88.1/24",
+  "network": "192.168.88.0",
+  "interface": "bridge",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*41",
+  "address": "10.200.0.1/24",
+  "network": "10.200.0.0",
+  "interface": "wg-servers",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*42",
+  "address": "10.201.0.1/24",
+  "network": "10.201.0.0",
+  "interface": "wg-team",
+  "disabled": "false",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*43",
+  "address": "10.202.0.1/24",
+  "network": "10.202.0.0",
+  "interface": "wg-lab",
+  "disabled": "false",
+  "dynamic": "false"
+ }
+]

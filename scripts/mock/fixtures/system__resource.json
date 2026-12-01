@@ -1,0 +1,17 @@
+{
+ "uptime": "3d4h12m5s",
+ "version": "7.21.4 (long-term)",
+ "build-time": "2026-10-01 10:00:00",
+ "factory-software": "7.0",
+ "free-memory": "700000000",
+ "total-memory": "1073741824",
+ "cpu": "ARM64",
+ "cpu-count": "4",
+ "cpu-frequency": "1400",
+ "cpu-load": "7",
+ "free-hdd-space": "900000000",
+ "total-hdd-space": "1073741824",
+ "architecture-name": "arm64",
+ "board-name": "RB5009UG+S+",
+ "platform": "MikroTik"
+}

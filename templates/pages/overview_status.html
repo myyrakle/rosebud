@@ -1,0 +1,48 @@
+<div id="ov-status" class="grid min-w-0 grid-cols-1 gap-4" hx-get="/overview/status" hx-trigger="every 5s" hx-swap="outerHTML">
+  <div class="flex flex-wrap items-center gap-3">
+    <h1 class="text-2xl font-bold tracking-tight">개요</h1>
+    <span class="pill {% if online %}bg-ok-soft text-ok{% else %}bg-bad-soft text-bad{% endif %}">{% if online %}인터넷 정상{% else %}인터넷 끊김{% endif %}</span>
+    <span class="ml-auto text-[13px] text-muted-foreground">RouterOS {{ version }} · 가동 {{ uptime }}</span>
+  </div>
+  <section class="grid grid-cols-1 gap-4 lg:grid-cols-main-side">
+    <div class="card gap-2">
+      <div class="flex items-center justify-between px-5">
+        <h2 class="font-bold">회선 연결도</h2>
+        <a href="/wan" class="link">사용 중 <b class="text-brand">{{ current }}</b> · 정상 {{ healthy }}/{{ total }}</a>
+      </div>
+      <div class="px-3">
+        <svg viewBox="0 0 760 320" style="height:320px;width:100%" role="img" aria-label="회선 연결도">
+          {% for l in lines %}
+          <g>
+            <path d="M168,{{ l.y }} C 350,{{ l.y }} 380,160 498,160" fill="none"
+              stroke="{% if l.active %}var(--brand){% else if l.disabled %}transparent{% else %}var(--border){% endif %}"
+              stroke-width="{% if l.active %}2.5{% else %}1.25{% endif %}"{% if l.active %} stroke-dasharray="6 6" class="flow"{% endif %}/>
+            <circle cx="158" cy="{{ l.y }}" r="5" fill="{% if l.tone == "idle" %}var(--muted-foreground){% else %}var(--{{ l.tone }}){% endif %}"/>
+            <text x="146" y="{{ l.y + 4.0 }}" text-anchor="end" font-size="12.5" font-weight="{% if l.active %}700{% else %}500{% endif %}"
+              fill="{% if l.active %}var(--brand){% else if l.disabled %}var(--muted-foreground){% else %}var(--foreground){% endif %}">{{ l.name }}</text>
+            <text x="70" y="{{ l.y + 4.0 }}" text-anchor="end" font-size="10.5" fill="var(--muted-foreground)" class="tabular-nums">{{ l.rate }}</text>
+          </g>
+          {% endfor %}
+          <rect x="498" y="126" width="124" height="68" rx="16" fill="var(--brand-soft)" stroke="var(--brand)"/>
+          <svg x="547" y="134" width="26" height="28" viewBox="0 0 41.83 44.62" fill="var(--foreground)">{{ crate::ui::Raw(crate::ui::c::LOGO_SYMBOL.to_string()) }}</svg>
+          <text x="560" y="184" text-anchor="middle" font-size="11" font-weight="700" fill="var(--brand)">{{ board }}</text>
+          <line x1="622" x2="684" y1="160" y2="160" stroke="var(--border)" stroke-width="1.5"/>
+          <rect x="684" y="136" width="72" height="48" rx="10" fill="var(--card)" stroke="var(--border)"/>
+          <text x="720" y="157" text-anchor="middle" font-size="11.5" font-weight="700" fill="var(--foreground)">LAN</text>
+          <text x="720" y="173" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">내부망</text>
+        </svg>
+      </div>
+    </div>
+    <div class="card gap-1 px-5">
+      <h2 class="mb-1 font-bold">장비 상태</h2>
+      {% for s in stats %}
+      {% if s.href.is_empty() %}<div class="stat-row">{% else %}<a class="stat-row group" href="{{ s.href }}">{% endif %}
+        {{ crate::ui::c::icon(s.icon, "size-4 text-muted-foreground") }}
+        <span class="text-muted-foreground">{{ s.label }}</span>
+        <span class="ml-auto font-semibold tabular-nums {{ s.tone }}">{{ s.value }}</span>
+        {% if !s.href.is_empty() %}{{ crate::ui::c::icon("chevron-right", "size-4 chev") }}{% endif %}
+      {% if s.href.is_empty() %}</div>{% else %}</a>{% endif %}
+      {% endfor %}
+    </div>
+  </section>
+</div>

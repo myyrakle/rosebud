@@ -1,0 +1,30 @@
+<div id="ov-side" class="card gap-3 px-5" hx-get="/overview/side" hx-trigger="every 15s" hx-swap="outerHTML">
+  <div class="flex items-center justify-between">
+    <h2 class="font-bold">VPN</h2>
+    <a href="/vpn" class="link">관리</a>
+  </div>
+  {% for (itf, on, list) in groups %}
+  <div>
+    <div class="mb-1.5 text-xs text-muted-foreground">{{ itf }} · {{ on }}/{{ list.len() }} 연결</div>
+    <div class="grid grid-cols-2 gap-1.5 sm:grid-cols-4">
+      {% for p in list %}
+      <div class="flex min-w-0 items-center gap-2 rounded-lg border px-2 py-1.5 {% if p.online %}bg-card{% else %}bg-muted/40{% endif %}">
+        {{ crate::ui::c::peer_mark(p.name, p.hint, p.online, "sm") }}
+        <div class="min-w-0">
+          <div class="truncate text-xs font-medium {% if !p.online %}text-muted-foreground{% endif %}">{{ p.name }}</div>
+          <div class="truncate text-[10.5px] text-muted-foreground">{{ p.seen }}</div>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  {% endfor %}
+  <div class="mt-1 flex items-center justify-between">
+    <h2 class="font-bold">최근 경고</h2>
+    <a href="/logs" class="link">전체 로그</a>
+  </div>
+  <div class="-mx-5 divide-y border-t">
+    {% for l in alerts %}{{ crate::ui::c::log_row(l, true) }}{% endfor %}
+    {% if alerts.is_empty() %}<div class="px-5 py-6 text-sm text-muted-foreground">최근 경고 없음</div>{% endif %}
+  </div>
+</div>

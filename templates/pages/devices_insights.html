@@ -1,0 +1,26 @@
+<div id="dev-insights" class="dev-insights"{% if oob %} hx-swap-oob="true"{% endif %}>
+  <div class="card gap-4 px-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-bold">기기 종류</h2>
+      <span class="text-[13px] text-muted-foreground tabular-nums">{{ total }}대</span>
+    </div>
+    {{ segbar }}
+    <div class="dev-legend">
+      {% for p in parts %}
+      <div>
+        <span class="dev-swatch" style="background:{{ p.color }}"></span>
+        {{ crate::ui::c::icon(p.icon, "size-3.5 text-muted-foreground") }}
+        <span class="truncate">{{ p.label }}</span>
+        <span class="ml-auto font-semibold tabular-nums">{{ p.value }}</span>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+  <div class="card gap-2 px-5">
+    <div class="flex items-baseline justify-between">
+      <h2 class="font-bold">데이터 사용 상위</h2>
+      <span class="text-xs text-muted-foreground">지금 열려 있는 연결 기준</span>
+    </div>
+    {{ usage }}
+  </div>
+</div>

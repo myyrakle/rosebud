@@ -1,0 +1,33 @@
+{% extends "layout.html" %}
+{% block title %}로그{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/pages/logs.css">
+<form id="log-filter" hx-get="/logs" hx-target="#content" hx-select="#content" hx-swap="outerHTML" hx-push-url="true"
+  hx-trigger="change, input changed delay:300ms from:#log-q, submit">
+  <div class="page-head">
+    <div class="row">
+      <h1>로그</h1>
+      <span id="logs-count" class="badge">{{ count }}건</span>
+      <div class="flex-1"></div>
+      <div class="flex items-center gap-2">
+        <label for="log-auto" class="label text-muted-foreground">자동 갱신</label>
+        <input type="hidden" name="auto" value="0">
+        <label class="switch"><input type="checkbox" id="log-auto" name="auto" value="1"{% if f.auto %} checked{% endif %}><span></span></label>
+      </div>
+    </div>
+  </div>
+  <div class="mb-4 flex flex-wrap items-center gap-2">
+    <div class="tabs" role="radiogroup">
+      <label aria-selected="{{ !f.warn }}"><input type="radio" class="sr-only" name="sev" value="all"{% if !f.warn %} checked{% endif %}>전체</label>
+      <label aria-selected="{{ f.warn }}"><input type="radio" class="sr-only" name="sev" value="warn"{% if f.warn %} checked{% endif %}>경고·오류 <span id="logs-warn">{{ warn_count }}</span></label>
+    </div>
+    <input id="log-q" class="input logs-q" type="search" name="q" placeholder="메시지 검색" value="{{ f.q }}" autocomplete="off">
+    <div class="flex flex-wrap gap-1.5">
+      {% for ch in chips %}
+      <label class="chip" aria-pressed="{{ ch.on }}"><input type="checkbox" class="sr-only" name="cat" value="{{ ch.key }}"{% if ch.on %} checked{% endif %}>{{ crate::ui::c::icon(ch.icon, "") }}{{ ch.label }}</label>
+      {% endfor %}
+    </div>
+  </div>
+</form>
+{{ body }}
+{% endblock %}

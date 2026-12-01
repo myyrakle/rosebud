@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+{% block title %}시스템{% endblock %}
+{% block content %}
+<link rel="stylesheet" href="/static/css/pages/system.css">
+<div class="page-head"><div class="row"><h1>시스템</h1></div></div>
+<div class="grid grid-cols-1 gap-3 lg:grid-cols-2">
+  <div class="card">
+    <div class="sys-head">
+      <h2>장비</h2>
+      <button class="btn outline sm" hx-get="/system/dialog/rename" hx-target="#modal">이름 변경</button>
+      <button class="btn danger sm" hx-post="/system/reboot" hx-swap="none"
+        hx-confirm="라우터 재부팅" data-confirm-message="재부팅하는 1~2분 동안 사무실 인터넷과 VPN이 모두 끊깁니다."
+        data-confirm-ok="재부팅" data-danger data-typed="재부팅">{{ crate::ui::c::icon("power", "") }}재부팅</button>
+    </div>
+    <dl class="kv sys-body">
+      {% for (k, v) in device %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    </dl>
+  </div>
+  <div class="card">
+    <div class="sys-head">
+      <h2>DNS</h2>
+      <button class="btn outline sm" hx-get="/system/dialog/dns" hx-target="#modal">변경</button>
+    </div>
+    <dl class="kv sys-body">
+      {% for (k, v) in dns %}<dt>{{ k }}</dt><dd>{{ v }}</dd>{% endfor %}
+    </dl>
+  </div>
+</div>
+
+{{ load }}
+
+<section class="section">
+  <div class="section-head"><h2>관리 서비스</h2></div>
+  <div class="card py-0 overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>서비스</th><th>포트</th><th>접속 허용 주소</th><th class="sys-switch-col">사용</th></tr></thead>
+      <tbody>
+      {% for s in services %}
+      <tr{% if !s.on %} class="opacity-50"{% endif %}>
+        <td class="font-medium">
+          {{ s.label }}{% if s.insecure %}<span class="sys-badge">{{ crate::ui::c::badge("warn", "암호화 안 됨") }}</span>{% endif %}
+          {% if !s.hint.is_empty() %}<div class="sys-hint">{{ s.hint }}</div>{% endif %}
+        </td>
+        <td class="font-mono text-xs">{{ s.port }}</td>
+        <td>
+          <button class="btn ghost sm sys-addr" hx-get="{{ s.addr_url() }}" hx-target="#modal">
+            {% if s.address.is_empty() %}<span class="none">제한 없음</span>{% else %}{{ s.address }}{% endif %}{{ crate::ui::c::icon("pencil", "") }}
+          </button>
+        </td>
+        <td>
+          {% if s.guarded() %}
+          <button type="button" class="sys-switch-btn" aria-label="{{ s.name }} 사용" hx-post="{{ s.toggle_url() }}" hx-swap="none"
+            hx-confirm="웹 서비스 끄기" data-confirm-message="이 화면은 웹(REST API) 서비스로 라우터와 통신합니다. 끄면 화면이 바로 멈추고, WinBox나 SSH로 접속해 다시 켜야 합니다."
+            data-confirm-ok="끄기" data-danger data-typed="www 끄기"><span class="switch"><input type="checkbox" checked tabindex="-1" aria-hidden="true"><span></span></span></button>
+          {% else %}
+          {{ crate::ui::c::toggle(s.on, s.toggle_url().as_str(), s.toggle_aria().as_str()) }}
+          {% endif %}
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head"><h2>사용자</h2></div>
+  <div class="card py-0 overflow-x-auto">
+    <table class="table">
+      <thead><tr><th>이름</th><th>권한</th><th>마지막 로그인</th><th>접속 허용 주소</th><th></th></tr></thead>
+      <tbody>
+      {% for u in users %}
+      <tr>
+        <td class="font-medium">{{ u.name }}</td>
+        <td>{{ u.group }}</td>
+        <td class="text-muted-foreground">{{ u.last }}</td>
+        <td class="font-mono text-xs text-muted-foreground">{% if u.address.is_empty() %}<span class="sys-sans">제한 없음</span>{% else %}{{ u.address }}{% endif %}</td>
+        <td class="text-right"><button class="btn ghost sm" hx-get="{{ u.pw_url }}" hx-target="#modal">비밀번호 변경</button></td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<section class="section">
+  <div class="section-head">
+    <h2>백업</h2>
+    <div class="flex-1"></div>
+    <button class="btn outline sm" hx-post="/system/export" hx-swap="none">{{ crate::ui::c::icon("file-down", "") }}설정 내보내기</button>
+    <button class="btn sm" hx-post="/system/backup" hx-swap="none">{{ crate::ui::c::icon("archive", "") }}백업 만들기</button>
+  </div>
+  {{ backups }}
+</section>
+{% endblock %}

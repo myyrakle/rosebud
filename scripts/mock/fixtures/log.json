@@ -1,0 +1,290 @@
+[
+ {
+  ".id": "*L0",
+  "time": "2026-11-30 12:55:03",
+  "topics": "system,info,account",
+  "message": "user admin logged in from 192.168.88.10 via winbox"
+ },
+ {
+  ".id": "*L1",
+  "time": "2026-11-30 13:32:03",
+  "topics": "dhcp,info",
+  "message": "defconf assigned 192.168.88.11 for AA:00:00:00:00:02 Galaxy-S24"
+ },
+ {
+  ".id": "*L2",
+  "time": "2026-11-30 14:09:03",
+  "topics": "interface,info",
+  "message": "ether4 link down"
+ },
+ {
+  ".id": "*L3",
+  "time": "2026-11-30 14:46:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L4",
+  "time": "2026-11-30 15:23:03",
+  "topics": "wireguard,warning",
+  "message": "node-4: Handshake for peer did not complete after 5 seconds"
+ },
+ {
+  ".id": "*L5",
+  "time": "2026-11-30 16:00:03",
+  "topics": "system,info",
+  "message": "filter rule changed by admin"
+ },
+ {
+  ".id": "*L6",
+  "time": "2026-11-30 16:37:03",
+  "topics": "interface,info",
+  "message": "ether4 link up"
+ },
+ {
+  ".id": "*L7",
+  "time": "2026-11-30 17:14:03",
+  "topics": "dns,warning",
+  "message": "cache full, not storing"
+ },
+ {
+  ".id": "*L8",
+  "time": "2026-11-30 17:51:03",
+  "topics": "system,info,account",
+  "message": "user admin logged in from 192.168.88.10 via winbox"
+ },
+ {
+  ".id": "*L9",
+  "time": "2026-11-30 18:28:03",
+  "topics": "dhcp,info",
+  "message": "defconf assigned 192.168.88.11 for AA:00:00:00:00:02 Galaxy-S24"
+ },
+ {
+  ".id": "*L10",
+  "time": "2026-11-30 19:05:03",
+  "topics": "interface,info",
+  "message": "ether4 link down"
+ },
+ {
+  ".id": "*L11",
+  "time": "2026-11-30 19:42:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L12",
+  "time": "2026-11-30 20:19:03",
+  "topics": "wireguard,warning",
+  "message": "node-4: Handshake for peer did not complete after 5 seconds"
+ },
+ {
+  ".id": "*L13",
+  "time": "2026-11-30 20:56:03",
+  "topics": "system,info",
+  "message": "filter rule changed by admin"
+ },
+ {
+  ".id": "*L14",
+  "time": "2026-11-30 21:33:03",
+  "topics": "interface,info",
+  "message": "ether4 link up"
+ },
+ {
+  ".id": "*L15",
+  "time": "2026-11-30 22:10:03",
+  "topics": "dns,warning",
+  "message": "cache full, not storing"
+ },
+ {
+  ".id": "*L16",
+  "time": "2026-11-30 22:47:03",
+  "topics": "system,info,account",
+  "message": "user admin logged in from 192.168.88.10 via winbox"
+ },
+ {
+  ".id": "*L17",
+  "time": "2026-11-30 23:24:03",
+  "topics": "dhcp,info",
+  "message": "defconf assigned 192.168.88.11 for AA:00:00:00:00:02 Galaxy-S24"
+ },
+ {
+  ".id": "*L18",
+  "time": "2026-12-01 00:01:03",
+  "topics": "interface,info",
+  "message": "ether4 link down"
+ },
+ {
+  ".id": "*L19",
+  "time": "2026-12-01 00:38:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L20",
+  "time": "2026-12-01 01:15:03",
+  "topics": "wireguard,warning",
+  "message": "node-4: Handshake for peer did not complete after 5 seconds"
+ },
+ {
+  ".id": "*L21",
+  "time": "2026-12-01 01:52:03",
+  "topics": "system,info",
+  "message": "filter rule changed by admin"
+ },
+ {
+  ".id": "*L22",
+  "time": "2026-12-01 02:29:03",
+  "topics": "interface,info",
+  "message": "ether4 link up"
+ },
+ {
+  ".id": "*L23",
+  "time": "2026-12-01 03:06:03",
+  "topics": "dns,warning",
+  "message": "cache full, not storing"
+ },
+ {
+  ".id": "*L24",
+  "time": "2026-12-01 03:43:03",
+  "topics": "system,info,account",
+  "message": "user admin logged in from 192.168.88.10 via winbox"
+ },
+ {
+  ".id": "*L25",
+  "time": "2026-12-01 04:20:03",
+  "topics": "dhcp,info",
+  "message": "defconf assigned 192.168.88.11 for AA:00:00:00:00:02 Galaxy-S24"
+ },
+ {
+  ".id": "*L26",
+  "time": "2026-12-01 04:57:03",
+  "topics": "interface,info",
+  "message": "ether4 link down"
+ },
+ {
+  ".id": "*L27",
+  "time": "2026-12-01 05:34:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L28",
+  "time": "2026-12-01 06:11:03",
+  "topics": "wireguard,warning",
+  "message": "node-4: Handshake for peer did not complete after 5 seconds"
+ },
+ {
+  ".id": "*L29",
+  "time": "2026-12-01 06:48:03",
+  "topics": "system,info",
+  "message": "filter rule changed by admin"
+ },
+ {
+  ".id": "*L30",
+  "time": "2026-12-01 07:25:03",
+  "topics": "interface,info",
+  "message": "ether4 link up"
+ },
+ {
+  ".id": "*L31",
+  "time": "2026-12-01 08:02:03",
+  "topics": "dns,warning",
+  "message": "cache full, not storing"
+ },
+ {
+  ".id": "*L32",
+  "time": "2026-12-01 08:39:03",
+  "topics": "system,info,account",
+  "message": "user admin logged in from 192.168.88.10 via winbox"
+ },
+ {
+  ".id": "*L33",
+  "time": "2026-12-01 09:16:03",
+  "topics": "dhcp,info",
+  "message": "defconf assigned 192.168.88.11 for AA:00:00:00:00:02 Galaxy-S24"
+ },
+ {
+  ".id": "*L34",
+  "time": "2026-12-01 09:53:03",
+  "topics": "interface,info",
+  "message": "ether4 link down"
+ },
+ {
+  ".id": "*L35",
+  "time": "2026-12-01 10:30:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L36",
+  "time": "2026-12-01 11:07:03",
+  "topics": "wireguard,warning",
+  "message": "node-4: Handshake for peer did not complete after 5 seconds"
+ },
+ {
+  ".id": "*L37",
+  "time": "2026-12-01 11:44:03",
+  "topics": "system,info",
+  "message": "filter rule changed by admin"
+ },
+ {
+  ".id": "*L38",
+  "time": "2026-12-01 12:21:03",
+  "topics": "interface,info",
+  "message": "ether4 link up"
+ },
+ {
+  ".id": "*L39",
+  "time": "2026-12-01 12:58:03",
+  "topics": "dns,warning",
+  "message": "cache full, not storing"
+ },
+ {
+  ".id": "*L98",
+  "time": "2026-12-01 13:35:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*L99",
+  "time": "2026-12-01 13:35:03",
+  "topics": "system,error,critical",
+  "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*LA0",
+  "time": "2026-12-01 13:36:10",
+  "topics": "script,error",
+  "message": "executing script from 192.0.2.40 failed, please check it manually"
+ },
+ {
+  ".id": "*LA1",
+  "time": "2026-12-01 13:37:22",
+  "topics": "firewall,info",
+  "message": "dns-out output: in:(unknown 0) out:ether1, proto UDP, 192.168.88.1:41234->192.0.2.53:53, len 60"
+ },
+ {
+  ".id": "*LA2",
+  "time": "2026-12-01 13:38:01",
+  "topics": "bridge,info",
+  "message": "bridge: port ether3 learning"
+ },
+ {
+  ".id": "*LA3",
+  "time": "2026-12-01 13:39:40",
+  "topics": "interface,info",
+  "message": "ether5 link down"
+ },
+ {
+  ".id": "*LA4",
+  "time": "2026-12-01 13:40:05",
+  "topics": "interface,info",
+  "message": "ether5 link down [ignoring repeated messages]"
+ },
+ {
+  ".id": "*LA5",
+  "time": "2026-12-01 13:41:15",
+  "topics": "interface,info",
+  "message": "ether5 link down"
+ }
+]

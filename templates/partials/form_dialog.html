@@ -1,0 +1,44 @@
+<dialog class="modal{% if wide %} wide{% endif %}">
+  <form class="modal-body" hx-post="{{ action }}" hx-swap="none">
+    <h2>{{ title }}</h2>
+    {% if !description.is_empty() %}<p class="desc">{{ description }}</p>{% endif %}
+    {% for row in rows %}
+    <div class="{% if row.len() > 1 %}field-row{% else %}contents{% endif %}">
+      {% for f in row %}
+      {% if f.is_toggle() %}
+      <div class="field-toggle">
+        <label class="label" for="{{ f.id() }}">{{ f.label }}</label>
+        <label class="switch"><input type="checkbox" id="{{ f.id() }}" name="{{ f.name }}"{% if !f.value.is_empty() %} checked{% endif %}><span></span></label>
+      </div>
+      {% else %}
+      <div class="field">
+        <label class="label" for="{{ f.id() }}">{{ f.label }}{% if f.required %}<span class="req">*</span>{% endif %}</label>
+        {% match f.kind %}
+        {% when crate::ui::form::Kind::Select(options) %}
+        <select class="select" id="{{ f.id() }}" name="{{ f.name }}">
+          {% for (v, l) in options %}<option value="{{ v }}"{% if *v == f.value %} selected{% endif %}>{{ l }}</option>{% endfor %}
+        </select>
+        {% when crate::ui::form::Kind::Textarea(rows) %}
+        <textarea class="textarea" id="{{ f.id() }}" name="{{ f.name }}" rows="{{ rows }}" placeholder="{{ f.placeholder }}"{% if f.required %} required{% endif %}>{{ f.value }}</textarea>
+        {% when crate::ui::form::Kind::Password %}
+        <input class="input" type="password" id="{{ f.id() }}" name="{{ f.name }}" autocomplete="new-password" placeholder="{{ f.placeholder }}"{% if f.required %} required{% endif %}>
+        {% else %}
+        <input class="input{% if f.mono %} font-mono{% endif %}" type="text" id="{{ f.id() }}" name="{{ f.name }}" value="{{ f.value }}" autocomplete="off" placeholder="{{ f.placeholder }}"{% if f.required %} required{% endif %}{% if !f.suggestions.is_empty() %} list="{{ f.id() }}_list"{% endif %}>
+        {% if !f.suggestions.is_empty() %}
+        <datalist id="{{ f.id() }}_list">
+          {% for (v, l, fill) in f.suggestions %}<option value="{{ v }}" data-fill="{{ crate::ui::form::Field::fill_json(fill) }}">{{ l }}</option>{% endfor %}
+        </datalist>
+        {% endif %}
+        {% endmatch %}
+        {% if !f.hint.is_empty() %}<span class="hint">{{ f.hint }}</span>{% endif %}
+      </div>
+      {% endif %}
+      {% endfor %}
+    </div>
+    {% endfor %}
+    <div class="modal-foot">
+      <button type="button" class="btn outline" data-close>취소</button>
+      <button type="submit" class="btn">{{ ok_label }}</button>
+    </div>
+  </form>
+</dialog>

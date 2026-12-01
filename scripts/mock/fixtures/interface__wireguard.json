@@ -1,0 +1,29 @@
+[
+ {
+  ".id": "*w1",
+  "name": "wg-servers",
+  "listen-port": "51820",
+  "public-key": "srvAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "mtu": "1420",
+  "running": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*w2",
+  "name": "wg-team",
+  "listen-port": "51821",
+  "public-key": "teamAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "mtu": "1420",
+  "running": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*w3",
+  "name": "wg-lab",
+  "listen-port": "51822",
+  "public-key": "labAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "mtu": "1420",
+  "running": "false",
+  "disabled": "false"
+ }
+]
