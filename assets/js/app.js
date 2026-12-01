@@ -66,10 +66,10 @@
   document.body.addEventListener('changed', refreshContent)
   document.body.addEventListener('closeModal', closeModal)
 
-  // 변경 후 지금 페이지 본문을 다시 그린다.
+  // 변경 후 지금 페이지를 다시 그린다. 사이드바(장비 이름 등)도 같이 바뀌도록 .shell 전체를 바꾼다.
   function refreshContent() {
-    if (!$('#content')) return
-    htmx.ajax('GET', location.pathname + location.search, { target: '#content', select: '#content', swap: 'outerHTML' })
+    if (!$('.shell')) return
+    htmx.ajax('GET', location.pathname + location.search, { target: '.shell', select: '.shell', swap: 'outerHTML' })
   }
 
   // ---------- 모달 ----------
