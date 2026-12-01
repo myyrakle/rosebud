@@ -1,0 +1,10 @@
+{
+ "servers": "1.1.1.1,8.8.8.8",
+ "dynamic-servers": "198.51.100.53,198.51.100.54",
+ "use-doh-server": "",
+ "allow-remote-requests": "true",
+ "max-udp-packet-size": "4096",
+ "cache-size": "2048",
+ "cache-max-ttl": "1w",
+ "cache-used": "412"
+}

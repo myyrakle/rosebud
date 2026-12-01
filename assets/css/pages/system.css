@@ -1,0 +1,16 @@
+/* 시스템 화면 전용 */
+.sys-head { display: flex; align-items: center; gap: 8px; padding: 0 20px; min-height: 28px; }
+.sys-head h2 { flex: 1; font-size: 16px; font-weight: 500; line-height: 1.375; }
+.sys-body { padding: 0 20px; }
+.sys-load .chart { padding-left: 40px; }
+.sys-badge { margin-left: 8px; }
+.sys-hint { font-size: 12px; font-weight: 400; color: var(--muted-foreground); }
+.sys-addr { margin-left: -10px; font-family: var(--font-mono); font-size: 12px; font-weight: 400; }
+.sys-addr .icon { color: var(--muted-foreground); }
+.sys-addr .none { font-family: var(--font-sans); color: var(--muted-foreground); }
+.sys-sans { font-family: var(--font-sans); }
+.sys-switch-col { width: 64px; }
+.sys-switch-btn { display: inline-flex; padding: 0; border: 0; background: none; cursor: pointer; border-radius: 999px; }
+.sys-switch-btn .switch input { pointer-events: none; }
+.sys-switch-btn:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+.sys-file-time { width: 160px; text-align: right; color: var(--muted-foreground); }

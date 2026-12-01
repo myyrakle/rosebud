@@ -1,0 +1,10 @@
+<div id="sys-load" class="card sys-load mt-3 gap-3 px-5" hx-get="/system/load" hx-trigger="every 3s" hx-swap="outerHTML">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="font-bold">장비 부하 <span class="text-xs font-normal text-muted-foreground">이 화면을 연 뒤 최근 5분</span></h2>
+    <div class="legend">
+      <span><i style="background:var(--chart-1)"></i>CPU <b>{{ cpu }}</b></span>
+      <span><i style="background:var(--chart-2)"></i>메모리 <b>{{ mem }}</b></span>
+    </div>
+  </div>
+  {{ chart }}
+</div>
