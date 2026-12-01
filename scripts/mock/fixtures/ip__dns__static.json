@@ -1,0 +1,33 @@
+[
+ {
+  ".id": "*1",
+  "name": "router.lan",
+  "type": "A",
+  "address": "192.168.88.1",
+  "ttl": "1d",
+  "disabled": "false",
+  "dynamic": "false",
+  "comment": "defconf"
+ },
+ {
+  ".id": "*2",
+  "name": "nas.lan",
+  "type": "A",
+  "address": "192.168.88.20",
+  "ttl": "1h",
+  "disabled": "false",
+  "dynamic": "false",
+  "comment": "파일 서버"
+ },
+ {
+  ".id": "*3",
+  "regexp": ".*\\.corp\\.example$",
+  "type": "FWD",
+  "forward-to": "10.10.0.53",
+  "match-subdomain": "true",
+  "ttl": "1d",
+  "disabled": "true",
+  "dynamic": "false",
+  "comment": "사내 도메인"
+ }
+]

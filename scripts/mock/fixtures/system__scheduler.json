@@ -1,0 +1,30 @@
+[
+ {
+  ".id": "*1",
+  "name": "nightly-backup",
+  "start-date": "2026-01-10",
+  "start-time": "03:00:00",
+  "interval": "1d",
+  "on-event": "/system backup save name=nightly\n/export file=nightly",
+  "policy": "ftp,read,write,policy,test",
+  "owner": "admin",
+  "run-count": "325",
+  "next-run": "2026-12-02 03:00:00",
+  "disabled": "false",
+  "comment": "매일 백업"
+ },
+ {
+  ".id": "*2",
+  "name": "wan-check",
+  "start-date": "2026-01-10",
+  "start-time": "startup",
+  "interval": "30s",
+  "on-event": "wan-check",
+  "policy": "read,write,test",
+  "owner": "admin",
+  "run-count": "84213",
+  "next-run": "",
+  "disabled": "true",
+  "comment": ""
+ }
+]

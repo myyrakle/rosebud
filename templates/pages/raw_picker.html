@@ -1,0 +1,12 @@
+<div id="raw-picker" class="px-2"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {% if !groups.is_empty() %}
+  <select class="select add-picker" name="add" aria-label="설정 항목 추가" hx-post="/raw/field" hx-trigger="change" hx-swap="beforeend">
+    <option value="" selected>＋ 설정 항목 추가</option>
+    {% for (title, items) in groups %}
+    <optgroup label="{{ title }}">
+      {% for (label, key) in items %}<option value="{{ key }}">{{ label }} · {{ key }}</option>{% endfor %}
+    </optgroup>
+    {% endfor %}
+  </select>
+  {% endif %}
+</div>
