@@ -1,0 +1,10 @@
+/* 인터넷 회선 화면 */
+.wan-row { display: flex; align-items: center; gap: 16px; padding: 12px 16px; }
+.wan-row.wan-active { background: color-mix(in srgb, var(--brand-soft) 60%, transparent); }
+.wan-rank { width: 24px; flex-shrink: 0; text-align: center; font-size: 18px; font-weight: 600; color: var(--muted-foreground); }
+.wan-sub { margin-top: 2px; display: flex; flex-wrap: wrap; column-gap: 16px; padding-left: 16px; }
+.wan-rate { display: none; width: 224px; flex-shrink: 0; gap: 6px; font-size: 14px; white-space: nowrap; }
+@media (min-width: 640px) { .wan-rate { display: grid; } }
+.wan-num { width: 96px; text-align: right; }
+.wan-menu { min-width: 144px; }
+.wan-menu > button:disabled { opacity: .5; pointer-events: none; }

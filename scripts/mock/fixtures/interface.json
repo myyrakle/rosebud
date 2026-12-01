@@ -120,6 +120,22 @@
   "mac-address": "02:00:00:00:00:04"
  },
  {
+  ".id": "*wan5",
+  "name": "wan5",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:05"
+ },
+ {
+  ".id": "*wan6",
+  "name": "wan6",
+  "type": "macvlan",
+  "running": "true",
+  "disabled": "false",
+  "mac-address": "02:00:00:00:00:06"
+ },
+ {
   ".id": "*b",
   "name": "bridge",
   "type": "bridge",

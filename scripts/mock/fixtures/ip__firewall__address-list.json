@@ -1,0 +1,29 @@
+[
+ {
+  ".id": "*70",
+  "list": "ui-blocked",
+  "address": "192.168.88.21",
+  "comment": "Jiwoo-iPhone",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-30 10:12:00"
+ },
+ {
+  ".id": "*71",
+  "list": "ui-blocked",
+  "address": "192.168.88.3",
+  "comment": "192.168.88.3",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-30 10:13:00"
+ },
+ {
+  ".id": "*72",
+  "list": "allowed-admin",
+  "address": "192.168.88.10",
+  "comment": "",
+  "dynamic": "false",
+  "disabled": "false",
+  "creation-time": "2026-11-01 09:00:00"
+ }
+]

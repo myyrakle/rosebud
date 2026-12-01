@@ -1,0 +1,5 @@
+<span id="dev-chips" class="contents"{% if oob %} hx-swap-oob="true"{% endif %}>
+  {% for c in chips %}
+  <a class="chip" href="{{ c.href }}" aria-pressed="{{ c.on }}" data-key="{{ c.key }}">{{ crate::ui::c::icon(c.icon, "size-3.5") }}{{ c.label }}<span class="count">{{ c.count }}</span></a>
+  {% endfor %}
+</span>

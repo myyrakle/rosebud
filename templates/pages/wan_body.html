@@ -1,0 +1,46 @@
+<div id="wan-body">
+  <div hidden hx-get="/wan/list" hx-trigger="every 10s" hx-target="#wan-body" hx-swap="outerHTML"></div>
+  <div class="page-head">
+    <div class="row"><h1>인터넷 회선</h1><span class="badge">{{ healthy }} / {{ total }} 정상</span></div>
+    <p>순위가 높은 회선부터 씁니다. 라우터가 회선마다 감시 주소로 ping을 보내고, 응답이 없으면 다음 순위로 자동 전환합니다. 전용 출구는 그 내부 IP에서 나가는 연결을 항상 이 회선으로 보내는 설정입니다.</p>
+  </div>
+  <div class="card py-0">
+    <div class="divide-y">
+      {% for l in lines %}
+      <div class="wan-row{% if l.w.disabled %} opacity-50{% endif %}{% if l.w.active %} wan-active{% endif %}">
+        <span class="wan-rank tabular-nums">{{ l.rank }}</span>
+        <div class="min-w-0 flex-1">
+          <div class="flex flex-wrap items-center gap-2">
+            {{ crate::ui::c::dot(l.w.tone) }}
+            <span class="font-semibold">{{ l.w.name }}</span>
+            <span class="font-mono text-sm">{% if l.w.ip.is_empty() %}주소 없음{% else %}{{ l.w.ip }}{% endif %}</span>
+            {{ crate::ui::c::badge(l.badge_tone(), l.w.status) }}
+          </div>
+          <div class="wan-sub font-mono text-xs text-muted-foreground">
+            <span>게이트웨이 {% if l.w.gateway.is_empty() %}—{% else %}{{ l.w.gateway }}{% endif %}</span>
+            <span>감시 {{ l.w.probe }}</span>
+            {% if !l.w.vip.is_empty() %}<span>전용 출구 {{ l.w.vip }}</span>{% endif %}
+          </div>
+        </div>
+        {% let r = l.rate %}{% let oob = false %}{% include "pages/wan_rate.html" %}
+        <div class="flex shrink-0 items-center gap-0.5">
+          <button type="button" class="btn ghost icon-only sm" aria-label="위로"{% if l.first %} disabled{% endif %}
+            hx-post="/wan/move" hx-vals="{{ l.up_vals() }}" hx-swap="none">{{ crate::ui::c::icon("arrow-up", "") }}</button>
+          <button type="button" class="btn ghost icon-only sm" aria-label="아래로"{% if l.last %} disabled{% endif %}
+            hx-post="/wan/move" hx-vals="{{ l.down_vals() }}" hx-swap="none">{{ crate::ui::c::icon("arrow-down", "") }}</button>
+          <details class="menu">
+            <summary class="btn ghost icon-only sm" aria-label="더보기">{{ crate::ui::c::icon("ellipsis", "") }}</summary>
+            <div class="menu-items wan-menu">
+              <button type="button"{% if l.first %} disabled{% endif %} hx-post="/wan/top" hx-vals="{{ l.vals() }}" hx-swap="none"
+                hx-confirm="{{ l.top_title() }}" data-confirm-message="기본 인터넷 출구가 바뀌면서 진행 중인 연결이 끊길 수 있습니다." data-confirm-ok="변경" data-danger>{{ crate::ui::c::icon("chevrons-up", "") }}1순위로</button>
+            </div>
+          </details>
+          <span class="ml-2 inline-flex">{{ l.switch() }}</span>
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+    {% if lines.is_empty() %}<div class="empty">장애 전환 회선이 없습니다</div>{% endif %}
+  </div>
+  {% if total > 0 %}<div hidden hx-get="/wan/rates?names={{ names }}" hx-trigger="every 2s" hx-swap="none"></div>{% endif %}
+</div>

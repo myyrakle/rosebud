@@ -1,6 +1,22 @@
 {% extends "layout.html" %}
 {% block title %}기기{% endblock %}
 {% block content %}
-<div class="page-head"><div class="row"><h1>기기</h1></div></div>
-<div class="card"><div class="empty">준비 중</div></div>
+<link rel="stylesheet" href="/static/css/pages/devices.css">
+<div class="page-head flex flex-wrap items-start justify-between gap-4">
+  <div class="min-w-0">
+    <div class="row"><h1>기기</h1><span class="badge">{{ online }}대 접속 중</span></div>
+    <p>사무실 내부망에 붙은 기기입니다. 고정하면 기기가 항상 같은 IP를 받고, 차단하면 그 기기의 인터넷 연결을 막습니다.</p>
+  </div>
+  <button type="button" class="btn" hx-get="/devices/dialog/add" hx-target="#modal">{{ crate::ui::c::icon("plus", "") }}고정 IP 예약</button>
+</div>
+{{ insights }}
+<div class="mb-3 flex flex-wrap items-center gap-2">
+  <form id="dev-search" action="/devices" method="get" class="contents">
+    <input type="hidden" name="f" value="{{ f }}">
+    <input class="input dev-search" type="search" name="q" value="{{ q }}" placeholder="이름, IP, MAC 검색" autocomplete="off"
+      hx-get="/devices/frag" hx-trigger="input changed delay:300ms, search" hx-target="#dev-body" hx-swap="outerHTML" hx-include="#dev-search">
+  </form>
+  {{ chips }}
+</div>
+{{ table }}
 {% endblock %}
