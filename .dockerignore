@@ -1,6 +1,7 @@
 target
 data
 .env
-web/node_modules
-web/dist
+web
+docs
+scripts
 *.tar

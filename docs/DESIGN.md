@@ -1,8 +1,8 @@
 # Design
 
-선택한 방향: **C. 업계 표준(네트워크 관리 대시보드)을 높은 완성도로.** 라이트·다크 두 테마를 지원하고, 기본값은 OS 설정을 따른다(`next-themes`, `defaultTheme="system"`). 테마 전환은 사이드바 아래 세그먼트(시스템 / 라이트 / 다크)에서 한다.
+선택한 방향: **C. 업계 표준(네트워크 관리 대시보드)을 높은 완성도로.** 라이트·다크 두 테마를 지원하고, 기본값은 OS 설정을 따른다(`localStorage.theme`, 기본 `system`. `assets/js/theme.js` 가 첫 화면 전에 적용). 테마 전환은 사이드바 아래 세그먼트(시스템 / 라이트 / 다크)에서 한다.
 
-## Tokens (`web/src/index.css`)
+## Tokens (`assets/css/app.css`)
 
 | 역할 | 라이트 | 다크 |
 |---|---|---|
@@ -17,7 +17,7 @@
 | *-soft (상태 배경) | 옅은 단색 | 상태색 13–14% |
 | chart-1 / chart-2 | 다운로드 파랑 / 업로드 초록 | 같은 역할, 밝게 |
 
-- Tailwind 클래스: `bg-brand`, `text-ok`, `bg-bad-soft` 등. 상태색은 상태에만 쓰고, 장식에 쓰지 않는다.
+- 유틸리티 클래스(Tailwind 와 같은 이름의 부분집합, app.css 에 정의된 것만): `bg-brand`, `text-ok`, `bg-bad-soft` 등. 상태색은 상태에만 쓰고, 장식에 쓰지 않는다.
 - 하드코딩 색(`emerald-500` 등)을 쓰지 않는다. 다크 테마가 어긋난다.
 
 ## Type

@@ -1,12 +1,8 @@
-.PHONY: build web check-offline test lint dev image image-arm64 image-amd64 clean
+.PHONY: build check-offline test lint dev mock image image-arm64 image-amd64 clean
 
-# 화면을 빌드한 뒤 바이너리에 넣는다. 결과: target/release/rosebud
-build: web
+# 결과: target/release/rosebud (화면·폰트·아이콘 포함 단일 바이너리)
+build: check-offline
 	cargo build --release
-
-web:
-	cd web && pnpm install --frozen-lockfile && pnpm build
-	./scripts/check-offline.sh
 
 check-offline:
 	./scripts/check-offline.sh
@@ -14,14 +10,16 @@ check-offline:
 test:
 	cargo test
 
-lint:
+lint: check-offline
 	cargo fmt --check
 	cargo clippy --all-targets -- -D warnings
-	cd web && pnpm lint
 
-# 개발: 서버(8090)와 Vite(5173)를 같이 띄운다. 화면은 http://localhost:5173
+# 개발: 가짜 라우터(18080, admin/admin)와 서버(8090)를 같이 띄운다.
 dev:
-	cargo run & (cd web && pnpm dev)
+	python3 scripts/mock/mock_router.py 18080 & ROUTER_URL=http://127.0.0.1:18080 DATA_DIR=/tmp/rosebud-dev cargo run
+
+mock:
+	python3 scripts/mock/mock_router.py 18080
 
 # RouterOS 컨테이너용 이미지 tar. 라우터에 올려 /container add file=... 로 설치한다.
 image: image-arm64
@@ -34,4 +32,4 @@ image-amd64:
 
 clean:
 	cargo clean
-	rm -rf web/dist rosebud-*.tar
+	rm -f rosebud-*.tar
