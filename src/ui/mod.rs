@@ -120,6 +120,26 @@ fn cookie(headers: &HeaderMap, name: &str) -> Option<String> {
     })
 }
 
+/// 로그인 뒤 돌아갈 곳을 담은 로그인 주소.
+/// htmx 요청(자동 갱신 조각 등)이면 요청 주소가 아니라 지금 보고 있는 화면(`HX-Current-URL`)으로 돌아간다.
+fn login_url(method: &Method, uri: &axum::http::Uri, headers: &HeaderMap) -> String {
+    let next = if is_htmx(headers) {
+        headers
+            .get("hx-current-url")
+            .and_then(|v| v.to_str().ok())
+            .and_then(|v| v.parse::<axum::http::Uri>().ok())
+            .and_then(|u| u.path_and_query().map(|p| p.as_str().to_string()))
+    } else if method == Method::GET {
+        uri.path_and_query().map(|p| p.as_str().to_string())
+    } else {
+        None
+    };
+    match next {
+        Some(n) if n != "/" && !n.starts_with("/login") => format!("/login?next={}", urlenc(&n)),
+        _ => "/login".into(),
+    }
+}
+
 pub fn is_htmx(headers: &HeaderMap) -> bool {
     headers.get("hx-request").and_then(|v| v.to_str().ok()) == Some("true")
 }
@@ -131,12 +151,7 @@ impl FromRequestParts<Arc<AppState>> for Ctx {
         let htmx = is_htmx(&parts.headers);
         let found = cookie(&parts.headers, COOKIE).and_then(|sid| state.sessions.get(&sid).map(|s| (sid, s)));
         let Some((sid, session)) = found else {
-            let next = parts.uri.path_and_query().map(|p| p.as_str()).unwrap_or("/");
-            let to = if parts.method == Method::GET && next != "/" {
-                format!("/login?next={}", urlenc(next))
-            } else {
-                "/login".into()
-            };
+            let to = login_url(&parts.method, &parts.uri, &parts.headers);
             return Err(if htmx {
                 let mut r = StatusCode::NO_CONTENT.into_response();
                 r.headers_mut().insert(
@@ -401,5 +416,24 @@ mod tests {
         assert!(check_path("ip/../user").is_err());
         assert!(check_path("ip/\nx").is_err());
         assert!(valid_id("*1A") && !valid_id("*") && !valid_id("1") && !valid_id("*1/.."));
+    }
+
+    #[test]
+    fn login_returns_to_current_screen() {
+        let h = |pairs: &[(&'static str, &'static str)]| {
+            let mut m = HeaderMap::new();
+            for (k, v) in pairs {
+                m.insert(*k, HeaderValue::from_static(v));
+            }
+            m
+        };
+        let frag: axum::http::Uri = "/devices/frag?f=all&q=a".parse().unwrap();
+        // 자동 갱신 조각이 세션 만료를 만나면 조각 주소가 아니라 보던 화면으로 돌아간다.
+        let hx = h(&[("hx-request", "true"), ("hx-current-url", "http://127.0.0.1:8090/devices?q=a")]);
+        assert_eq!(login_url(&Method::GET, &frag, &hx), "/login?next=%2Fdevices%3Fq%3Da");
+        assert_eq!(login_url(&Method::GET, &frag, &h(&[("hx-request", "true")])), "/login");
+        let page: axum::http::Uri = "/wan".parse().unwrap();
+        assert_eq!(login_url(&Method::GET, &page, &HeaderMap::new()), "/login?next=%2Fwan");
+        assert_eq!(login_url(&Method::POST, &page, &HeaderMap::new()), "/login");
     }
 }
