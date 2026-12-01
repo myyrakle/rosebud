@@ -15,8 +15,11 @@ lint: check-offline
 	cargo clippy --all-targets -- -D warnings
 
 # 개발: 가짜 라우터(18080, admin/admin)와 서버(8090)를 같이 띄운다.
+# 서버가 끝나면(오류 포함) 가짜 라우터도 끈다.
 dev:
-	python3 scripts/mock/mock_router.py 18080 & ROUTER_URL=http://127.0.0.1:18080 DATA_DIR=/tmp/rosebud-dev cargo run
+	@python3 scripts/mock/mock_router.py 18080 & mock=$$!; \
+	trap 'kill $$mock 2>/dev/null; wait $$mock 2>/dev/null' EXIT INT TERM; \
+	ROUTER_URL=http://127.0.0.1:18080 DATA_DIR=/tmp/rosebud-dev cargo run
 
 mock:
 	python3 scripts/mock/mock_router.py 18080

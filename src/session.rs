@@ -102,10 +102,14 @@ impl Sessions {
     pub fn push_sample(&self, sid: &str, key: &'static str, s: Sample, min_gap: i64) -> Vec<Sample> {
         let mut traffic = self.traffic.lock().unwrap();
         let q = traffic.entry((sid.to_string(), key)).or_default();
-        if q.back().is_some_and(|last| s.t - last.t < min_gap) {
-            q.pop_back();
+        // 같은 구간 안의 요청은 값만 바꾸고 구간 시작 시각은 그대로 둔다(시각이 계속 밀리지 않게).
+        match q.back_mut() {
+            Some(last) if s.t - last.t < min_gap => {
+                last.a = s.a;
+                last.b = s.b;
+            }
+            _ => q.push_back(s),
         }
-        q.push_back(s);
         while q.len() > SAMPLES {
             q.pop_front();
         }

@@ -120,8 +120,9 @@ class H(BaseHTTPRequestHandler):
             target = p[:-4]
             if ".id" in b or "numbers" in b:
                 _, rec = self.find(target + "/" + str(b.pop(".id", b.pop("numbers", ""))))
-                if rec:
-                    rec.update({k: str(v) for k, v in b.items()})
+                if not rec:
+                    return self.out(404, {"error": 404, "message": "Not Found", "detail": "no such item"})
+                rec.update({k: str(v) for k, v in b.items()})
                 return self.out(200, [])
             if isinstance(DB.get(target), dict):
                 DB[target].update({k: str(v) for k, v in b.items()})

@@ -59,8 +59,9 @@ static RULES: LazyLock<Vec<(Regex, Kind)>> = LazyLock::new(|| {
         (r"mac\s?mini|minipc|elitemini|venus|nuc|server|nas|synology|proxmox", Kind::Server),
         (r"wifi|\bap\b|access ?point|switch|davolink|iptime|unifi|tplink|tp-link", Kind::Ap),
         (r"router|mikrotik|gateway", Kind::Network),
+        // 태블릿을 휴대폰보다 먼저 본다(Galaxy Tab). tab 은 단어로만(stable 같은 단어 안은 아님).
+        (r"ipad|galaxy[\s_-]?tab|\btab\b|tablet|태블릿", Kind::Tablet),
         (r"iphone|galaxy|sm-|\bs2\d|android|pixel|phone|폰", Kind::Phone),
-        (r"ipad|tab|태블릿", Kind::Tablet),
         (r"\btv\b|webos|bravia|chromecast|appletv|apple-tv", Kind::Tv),
         (r"printer|epson|canon|brother|laserjet|프린터", Kind::Printer),
         (r"macbook|imac|\bmac\b|laptop|notebook|노트북", Kind::Laptop),
@@ -131,6 +132,10 @@ mod tests {
         assert_eq!(guess(&["", "Galaxy-S23"]), Kind::Phone);
         assert_eq!(guess(&["macmini-2"]), Kind::Server);
         assert_eq!(guess(&["xyz"]), Kind::Unknown);
+        assert_eq!(guess(&["Galaxy-Tab-S9"]), Kind::Tablet);
+        assert_eq!(guess(&["Galaxy-S23"]), Kind::Phone);
+        assert_eq!(guess(&["stable-pc"]), Kind::Desktop);
+        assert_eq!(guess(&["iPad"]), Kind::Tablet);
         assert_eq!(guess_peer("node-3", ""), Some(Kind::Server));
         assert_eq!(guess_peer("민수", "wg"), None);
     }

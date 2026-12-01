@@ -34,7 +34,7 @@ struct View {
 /// 로그인 뒤 돌아갈 곳. 같은 사이트 경로만 허용한다.
 fn safe_next(next: Option<&String>) -> String {
     match next {
-        Some(n) if n.starts_with('/') && !n.starts_with("//") && !n.starts_with("/\\") => n.clone(),
+        Some(n) if !n.chars().any(char::is_control) && n.starts_with('/') && !n.starts_with("//") && !n.starts_with("/\\") => n.clone(),
         _ => "/".into(),
     }
 }
@@ -158,5 +158,6 @@ mod tests {
         assert_eq!(safe_next(Some(&"//evil.example".to_string())), "/");
         assert_eq!(safe_next(Some(&"https://evil.example".to_string())), "/");
         assert_eq!(safe_next(None), "/");
+        assert_eq!(safe_next(Some(&"/\r\nx".to_string())), "/");
     }
 }

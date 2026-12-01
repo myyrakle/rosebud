@@ -4,7 +4,7 @@
 <div class="grid place-items-center px-4" style="min-height:100svh">
   <div class="w-full" style="max-width:380px">
     <div class="mb-6 flex justify-center">{{ crate::ui::c::logo("logo-lg") }}</div>
-    <form class="card grid gap-5 rounded-2xl p-6" style="padding:28px" hx-post="/login" hx-target="#login-error" hx-swap="innerHTML" hx-disabled-elt="find button">
+    <form class="card grid gap-5 rounded-2xl p-6" style="padding:28px" method="post" action="/login" hx-post="/login" hx-target="#login-error" hx-swap="innerHTML" hx-disabled-elt="find button">
       <input type="hidden" name="next" value="{{ next }}">
       <div>
         <h1 class="text-xl font-bold tracking-tight">라우터 관리 로그인</h1>

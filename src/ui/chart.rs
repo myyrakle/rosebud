@@ -85,7 +85,16 @@ pub fn timeseries(
     // 시점별 툴팁 영역
     let mut hover = String::new();
     if n > 0 {
-        let w = W / n.max(1) as f64;
+        // 각 시점의 영역은 이웃 시점과의 중간까지. 처음·끝은 그래프 끝까지 넓힌다.
+        let edge = |i: usize| {
+            if i == 0 {
+                0.0
+            } else if i >= n {
+                W
+            } else {
+                (x(i - 1) + x(i)) / 2.0
+            }
+        };
         for i in 0..n {
             let mut tip = labels.get(i).cloned().unwrap_or_default();
             for s in series {
@@ -95,8 +104,9 @@ pub fn timeseries(
                 }
             }
             hover.push_str(&format!(
-                r#"<rect x="{:.1}" y="0" width="{w:.1}" height="{h}" fill="transparent"><title>{}</title></rect>"#,
-                x(i) - w / 2.0,
+                r#"<rect x="{:.1}" y="0" width="{:.1}" height="{h}" fill="transparent"><title>{}</title></rect>"#,
+                edge(i),
+                edge(i + 1) - edge(i),
                 esc(&tip)
             ));
         }

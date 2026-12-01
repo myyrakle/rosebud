@@ -42,6 +42,7 @@ make build               # 외부 리소스 검사 → cargo build --release
 ```
 
 개발: `make dev` — 가짜 라우터(`scripts/mock/`, 계정 admin/admin)와 서버를 같이 띄운다. http://127.0.0.1:8090
+가짜 라우터는 Python 3 표준 라이브러리만 쓰므로 `python3` 가 있어야 한다(실제 배포에는 필요 없다).
 
 ## RouterOS 컨테이너로 띄우기
 

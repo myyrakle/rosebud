@@ -245,9 +245,8 @@ impl Line {
 
 fn key(l: &Row) -> String {
     static REPEAT: LazyLock<Regex> = LazyLock::new(|| Regex::new(r"\s*\[ignoring repeated messages\]").unwrap());
-    let msg = l.s("message");
-    let text = translate(msg).unwrap_or_else(|| msg.to_string());
-    format!("{}|{}", l.s("topics"), REPEAT.replace(&text, ""))
+    // 번역문은 서로 다른 원문을 같은 문장으로 만들 수 있어 원문으로 묶는다.
+    format!("{}|{}", l.s("topics"), REPEAT.replace(l.s("message"), ""))
 }
 
 /// 이어지는 같은 메시지를 한 줄로 묶는다. 입력은 최신순이어야 한다.

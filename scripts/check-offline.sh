@@ -6,7 +6,7 @@ cd "$(dirname "$0")/.."
 fail=0
 
 # HTML 템플릿: 외부 script/link/img/iframe/form 등
-if grep -RInoE '(src|href|action|poster|data|hx-(get|post|put|patch|delete))=["'\'']?(https?:)?//' templates; then
+if grep -RInoE '(src|href|action|poster|data|hx-(get|post|put|patch|delete))[[:space:]]*=[[:space:]]*["'\'']?(https?:)?//' templates; then
   echo "error: 템플릿이 외부 리소스를 불러온다" >&2; fail=1
 fi
 # CSS: 외부 url(), @import

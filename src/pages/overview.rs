@@ -4,14 +4,19 @@
 use std::{collections::BTreeMap, sync::Arc};
 
 use askama::Template;
-use axum::{Router, response::Response, routing::get};
+use axum::{
+    Router,
+    http::HeaderMap,
+    response::{IntoResponse, Redirect, Response},
+    routing::get,
+};
 use serde_json::json;
 
 use crate::{
     AppState,
     model::{Row, RowExt, logs, peer, wan},
     session::Sample,
-    ui::{Ctx, Page, Raw, Shell, UiError, chart, fmt, render},
+    ui::{self, Ctx, Page, Raw, Shell, UiError, chart, fmt, render},
 };
 
 pub fn routes() -> Router<Arc<AppState>> {
@@ -221,13 +226,34 @@ async fn status(ctx: &Ctx) -> Result<String, UiError> {
     .map_err(|e| UiError(e.to_string()))
 }
 
-/// 트래픽 그래프 기준 인터페이스: 지금 쓰는 회선이 없으면 ether1.
-const TRAFFIC_IFACE: &str = "ether1";
+/// 트래픽 그래프 기준 인터페이스: 지금 쓰는 회선(활성 기본 경로의 출구). 못 찾으면 ether1.
+const FALLBACK_IFACE: &str = "ether1";
+
+/// 그래프에 보여 주는 기간(초).
+const WINDOW: i64 = 180;
+
+async fn active_iface(ctx: &Ctx) -> String {
+    let routes = ctx
+        .list("ip/route?dst-address=0.0.0.0/0&routing-table=main&active=true")
+        .await
+        .unwrap_or_default();
+    routes
+        .iter()
+        .find_map(|r| r.s("immediate-gw").split_once('%').map(|(_, i)| i.to_string()))
+        .filter(|i| !i.is_empty())
+        .unwrap_or_else(|| FALLBACK_IFACE.to_string())
+}
 
 async fn traffic(ctx: &Ctx) -> Result<String, UiError> {
-    let rates = rates(ctx, &[TRAFFIC_IFACE.to_string()]).await;
+    let iface = active_iface(ctx).await;
     let now = time::OffsetDateTime::now_utc().unix_timestamp();
-    let samples = match rates.get(TRAFFIC_IFACE) {
+    let measured = ctx
+        .cmd("interface/monitor-traffic", json!({ "interface": iface, "once": "" }))
+        .await
+        .ok()
+        .and_then(|v| crate::model::rows(v).into_iter().find(|m| m.s("name") == iface));
+    // 측정에 실패하면 이력은 그대로 보여 주되 지금 값은 "—" 로 둔다(지난 값을 현재처럼 보이지 않게).
+    let mut samples = match &measured {
         Some(r) => ctx.state.sessions.push_sample(
             &ctx.sid,
             "traffic",
@@ -240,7 +266,8 @@ async fn traffic(ctx: &Ctx) -> Result<String, UiError> {
         ),
         None => ctx.state.sessions.samples(&ctx.sid, "traffic"),
     };
-    let last = samples.last().copied().unwrap_or(Sample { t: now, a: 0.0, b: 0.0 });
+    samples.retain(|s| now - s.t <= WINDOW);
+    let current = measured.map(|r| (fmt::bits(r.num("rx-bits-per-second")), fmt::bits(r.num("tx-bits-per-second"))));
     let labels: Vec<String> = samples.iter().map(|s| clock(s.t)).collect();
     let series = [
         chart::Series {
@@ -257,9 +284,10 @@ async fn traffic(ctx: &Ctx) -> Result<String, UiError> {
         },
     ];
     let mbps = |v: f64| format!("{}M", (v / 1e6).round());
+    let dash = || ("—".to_string(), "");
     Traffic {
-        down: fmt::bits(last.a),
-        up: fmt::bits(last.b),
+        down: current.as_ref().map(|c| c.0.clone()).unwrap_or_else(dash),
+        up: current.as_ref().map(|c| c.1.clone()).unwrap_or_else(dash),
         chart: chart::timeseries(
             "ov-traffic",
             200,
@@ -268,7 +296,7 @@ async fn traffic(ctx: &Ctx) -> Result<String, UiError> {
             &|v| if v >= 1e6 { mbps(v) } else { fmt::bits_str(v) },
             None,
         ),
-        iface: TRAFFIC_IFACE.into(),
+        iface,
     }
     .render()
     .map_err(|e| UiError(e.to_string()))
@@ -324,21 +352,29 @@ async fn page(ctx: Ctx) -> Page {
 }
 
 fn frag(r: Result<String, UiError>) -> Response {
-    use axum::response::IntoResponse;
     match r {
         Ok(html) => ([(axum::http::header::CONTENT_TYPE, "text/html; charset=utf-8")], html).into_response(),
         Err(e) => e.into_response(),
     }
 }
 
-async fn status_frag(ctx: Ctx) -> Response {
+async fn status_frag(ctx: Ctx, headers: HeaderMap) -> Response {
+    if !ui::is_htmx(&headers) {
+        return Redirect::to("/").into_response();
+    }
     frag(status(&ctx).await)
 }
 
-async fn traffic_frag(ctx: Ctx) -> Response {
+async fn traffic_frag(ctx: Ctx, headers: HeaderMap) -> Response {
+    if !ui::is_htmx(&headers) {
+        return Redirect::to("/").into_response();
+    }
     frag(traffic(&ctx).await)
 }
 
-async fn side_frag(ctx: Ctx) -> Response {
+async fn side_frag(ctx: Ctx, headers: HeaderMap) -> Response {
+    if !ui::is_htmx(&headers) {
+        return Redirect::to("/").into_response();
+    }
     frag(side(&ctx).await)
 }

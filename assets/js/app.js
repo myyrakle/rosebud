@@ -181,7 +181,7 @@
   document.body.addEventListener('htmx:afterSettle', function (e) {
     localTimes(e.target)
     var s = $('.sidebar')
-    if (s) s.classList.remove('open')
+    if (s && e.detail.boosted) s.classList.remove('open')
     applyTheme(document.documentElement.dataset.theme || 'system')
   })
 

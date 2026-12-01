@@ -136,12 +136,14 @@ pub async fn write(
     {
         before = cur.json;
     }
-    let r = state
-        .router
-        .call(who.auth, method.clone(), p, body)
-        .await
-        .map_err(|e| e.to_string())?;
-    let ok = (200..300).contains(&r.status);
+    let sent = state.router.call(who.auth, method.clone(), p, body).await;
+    let ok = matches!(&sent, Ok(r) if (200..300).contains(&r.status));
+    let error = match &sent {
+        Ok(r) if !ok => r.json.clone(),
+        Ok(_) => Value::Null,
+        // 보내지 못한 요청도 실패로 남긴다(적용됐는지 모르는 상태를 기록에서 볼 수 있게).
+        Err(e) => json!({ "message": format!("라우터에 보내지 못함: {e}") }),
+    };
     let id = uuid::Uuid::new_v4().to_string();
     let entry = Entry {
         id: id.clone(),
@@ -151,18 +153,26 @@ pub async fn write(
         path: p.to_string(),
         body: redact(body),
         before,
-        after: if ok { r.json.clone() } else { Value::Null },
+        after: match &sent {
+            Ok(r) if ok => r.json.clone(),
+            _ => Value::Null,
+        },
         ok,
-        error: if ok { Value::Null } else { r.json.clone() },
+        error,
         label,
         undone: false,
     };
-    state
-        .journal
-        .append(&entry)
-        .await
-        .map_err(|e| format!("변경 기록을 쓸 수 없음: {e}"))?;
-    Ok((r, ok.then_some(id)))
+    let logged = state.journal.append(&entry).await;
+    let r = sent.map_err(|e| e.to_string())?;
+    match logged {
+        Ok(()) => Ok((r, ok.then_some(id))),
+        Err(e) if ok => {
+            // 라우터에는 이미 적용됐다. 실패로 알리면 사용자가 같은 변경을 다시 보낼 수 있어 성공으로 돌려주되 되돌리기 id 는 없다.
+            eprintln!("변경은 적용됐지만 기록을 쓰지 못함: {e}");
+            Ok((r, None))
+        }
+        Err(e) => Err(format!("변경 기록을 쓸 수 없음: {e}")),
+    }
 }
 
 /// 기록 하나를 반대 요청으로 되돌린다. 되돌리기 자체도 새 기록으로 남는다.
@@ -172,6 +182,19 @@ pub async fn undo(state: &AppState, who: &Actor<'_>, id: &str) -> Result<Option<
     if !entry.ok || entry.undone {
         return Err("되돌릴 수 없는 기록".into());
     }
+    // 같은 기록을 동시에 두 번 되돌리지 않게 먼저 차지한다. 성공하면 이 프로세스가 끝날 때까지 놓지 않는다
+    // (되돌림 표시를 쓰지 못해도 다시 되돌리지 않게).
+    if !state.journal.claim(id) {
+        return Err("이미 되돌리는 중이거나 되돌린 기록".into());
+    }
+    let result = undo_claimed(state, who, id, &entry).await;
+    if result.is_err() {
+        state.journal.release(id);
+    }
+    result
+}
+
+async fn undo_claimed(state: &AppState, who: &Actor<'_>, id: &str, entry: &Entry) -> Result<Option<String>, String> {
     let label = Some(format!("되돌리기: {}", entry.label.as_deref().unwrap_or(&entry.path)));
     let is_set = entry.method == "PATCH" || (entry.method == "POST" && entry.path.ends_with("/set"));
     let (r, change_id) = if is_set && !entry.before.is_null() {
@@ -196,7 +219,10 @@ pub async fn undo(state: &AppState, who: &Actor<'_>, id: &str) -> Result<Option<
     if !(200..300).contains(&r.status) {
         return Err(error_message(&r));
     }
-    state.journal.mark_undone(id).await.map_err(|e| format!("되돌림 표시 실패: {e}"))?;
+    // 되돌리기는 이미 적용됐다. 표시를 못 써도 실패로 알리지 않는다(차지한 상태로 남아 다시 되돌리지 않는다).
+    if let Err(e) = state.journal.mark_undone(id).await {
+        eprintln!("되돌림 표시 실패: {e}");
+    }
     Ok(change_id)
 }
 

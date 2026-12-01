@@ -169,6 +169,7 @@ impl Ctx {
     }
 
     async fn call(&self, method: Method, path: &str, body: Option<&Value>) -> Result<Value, UiError> {
+        check_path(path)?;
         let r = self
             .state
             .router
@@ -204,6 +205,7 @@ impl Ctx {
 
     /// 쓰기. 변경 기록에 남기고, 성공하면 기록 id(되돌리기용)를 돌려준다.
     pub async fn change(&self, method: Method, path: &str, body: Option<Value>, label: &str) -> Result<Option<String>, UiError> {
+        check_path(path)?;
         let (r, id) = ops::write(&self.state, &self.actor(), method, path, body.as_ref(), Some(label.to_string()))
             .await
             .map_err(UiError)?;
@@ -236,6 +238,21 @@ impl Ctx {
                 .unwrap_or_else(|_| "연결 안 됨".into()),
         }
     }
+}
+
+/// 라우터 경로 검사. 요청에서 온 id 가 경로에 들어가므로 `/rest` 밖으로 나가는 조각을 막는다.
+pub fn check_path(path: &str) -> Result<(), UiError> {
+    let p = path.split('?').next().unwrap_or("");
+    if p.chars().any(char::is_control) || p.split('/').any(|seg| seg == ".." || seg == ".") {
+        return Err(UiError(format!("잘못된 경로: {}", p.escape_debug())));
+    }
+    Ok(())
+}
+
+/// RouterOS 기록 id(`*` + 16진수) 검사.
+pub fn valid_id(id: &str) -> bool {
+    id.strip_prefix('*')
+        .is_some_and(|h| !h.is_empty() && h.chars().all(|c| c.is_ascii_hexdigit()))
 }
 
 /// 사이드바 데이터.
@@ -354,9 +371,10 @@ pub fn changed(label: &str, change_id: Option<String>) -> Response {
     trigger(json!({ "toast": { "kind": "ok", "msg": format!("{label} 완료"), "undo": change_id }, "closeModal": true, "changed": true }))
 }
 
-/// 쓰기 실패: 오류 알림. 모달은 그대로 둔다(입력값을 고쳐 다시 보내게).
+/// 쓰기 실패: 오류 알림 + 페이지를 다시 그려 스위치 등을 실제 상태로 돌린다.
+/// 모달은 다시 그리는 영역(.shell) 밖이라 그대로 남는다(입력값을 고쳐 다시 보내게).
 pub fn failed(label: &str, err: UiError) -> Response {
-    trigger(json!({ "toast": { "kind": "bad", "msg": format!("{label} 실패"), "desc": err.0 } }))
+    trigger(json!({ "toast": { "kind": "bad", "msg": format!("{label} 실패"), "desc": err.0 }, "changed": true }))
 }
 
 /// `ctx.change` 결과를 바로 응답으로.
@@ -369,4 +387,19 @@ pub fn done(label: &str, r: Result<Option<String>, UiError>) -> Response {
 
 pub fn toast(kind: &str, msg: &str, desc: Option<&str>) -> Response {
     trigger(json!({ "toast": { "kind": kind, "msg": msg, "desc": desc } }))
+}
+
+#[cfg(test)]
+mod tests {
+    use super::*;
+
+    #[test]
+    fn paths_and_ids() {
+        assert!(check_path("ip/service/*1").is_ok());
+        assert!(check_path("ip/route?dst-address=0.0.0.0/0").is_ok());
+        assert!(check_path("ip/service/..").is_err());
+        assert!(check_path("ip/../user").is_err());
+        assert!(check_path("ip/\nx").is_err());
+        assert!(valid_id("*1A") && !valid_id("*") && !valid_id("1") && !valid_id("*1/.."));
+    }
 }

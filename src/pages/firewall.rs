@@ -59,7 +59,7 @@ fn table_of(tab: &str) -> Option<&'static str> {
 
 /// RouterOS 내부 id("*1A")만 받는다(경로에 그대로 붙이므로).
 fn valid_id(id: &str) -> bool {
-    id.len() > 1 && id.starts_with('*') && id[1..].chars().all(|c| c.is_ascii_alphanumeric())
+    ui::valid_id(id)
 }
 
 fn name_of(r: &Row) -> String {

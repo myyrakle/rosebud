@@ -112,6 +112,10 @@ impl Service {
     fn toggle_url(&self) -> String {
         format!("/system/service/toggle?id={}", ui::urlenc(&self.id))
     }
+    /// 스위치 접근성 이름(화면 읽기 프로그램용).
+    fn toggle_aria(&self) -> String {
+        format!(r#"aria-label="{} 사용""#, ui::esc(&self.name))
+    }
     fn addr_url(&self) -> String {
         format!("/system/dialog/service-addr?id={}", ui::urlenc(&self.id))
     }
@@ -246,6 +250,14 @@ async fn load(ctx: &Ctx, res: Option<&Row>) -> Result<String, UiError> {
     .map_err(|e| UiError(e.to_string()))
 }
 
+/// 파일 시각: 수정 시각, 없으면 만든 시각. 정렬과 표시에 같이 쓴다.
+fn file_time(f: &Row) -> &str {
+    [f.s("last-modified"), f.s("creation-time")]
+        .into_iter()
+        .find(|s| !s.is_empty())
+        .unwrap_or("")
+}
+
 /// 라우터에 저장된 백업(.backup)·내보낸 설정(.rsc), 최근 것부터.
 async fn backups(ctx: &Ctx) -> Result<String, UiError> {
     let mut files: Vec<Row> = ctx
@@ -254,18 +266,14 @@ async fn backups(ctx: &Ctx) -> Result<String, UiError> {
         .into_iter()
         .filter(|f| f.s("name").ends_with(".backup") || f.s("name").ends_with(".rsc"))
         .collect();
-    files.sort_by(|a, b| b.s("last-modified").cmp(a.s("last-modified")));
+    files.sort_by(|a, b| file_time(b).cmp(file_time(a)));
     Backups {
         files: files
             .iter()
             .map(|f| BackupFile {
                 name: f.s("name").to_string(),
                 size: fmt::bytes(f.num("size")),
-                time: [f.s("last-modified"), f.s("creation-time")]
-                    .into_iter()
-                    .find(|s| !s.is_empty())
-                    .unwrap_or("")
-                    .to_string(),
+                time: file_time(f).to_string(),
             })
             .collect(),
     }
@@ -345,7 +353,13 @@ async fn page(ctx: Ctx) -> Page {
                 pw_url: format!("/system/dialog/password?id={}", ui::urlenc(u.id())),
             })
             .collect(),
-        backups: Raw(backups?),
+        // 파일 목록을 못 읽어도 나머지 화면은 그린다.
+        backups: Raw(backups.unwrap_or_else(|e| {
+            format!(
+                r#"<div id="sys-backups" class="card py-0" hx-get="/system/backups" hx-trigger="every 10s" hx-swap="outerHTML"><div class="empty">백업 목록을 불러오지 못했습니다: {}</div></div>"#,
+                ui::esc(&e.0)
+            )
+        })),
     }))
 }
 
@@ -403,7 +417,7 @@ async fn dns(ctx: Ctx, Form(f): F) -> Response {
 // ---------- 관리 서비스 ----------
 
 async fn service(ctx: &Ctx, id: &str) -> Result<Row, UiError> {
-    if !id.starts_with('*') {
+    if !ui::valid_id(id) {
         return Err(UiError("잘못된 서비스 id".into()));
     }
     ctx.one(&format!("ip/service/{id}")).await
@@ -458,7 +472,7 @@ async fn service_addr(ctx: Ctx, Query(q): Q, Form(f): F) -> Response {
     if s.s("name") == "www" && !address.is_empty() && !flag(&f, "confirmed") {
         let mut r = render(Confirm {
             title: "웹 서비스 접근 제한".into(),
-            message: format!("이 화면을 띄운 컴퓨터가 {address} 범위 밖이면 화면이 멈춥니다."),
+            message: format!("rosebud 서버가 도는 장비(이 화면을 띄운 컴퓨터가 아니라 서버의 IP)가 {address} 범위 밖이면 화면이 멈춥니다."),
             ok: "적용".into(),
             action: format!("/system/service/addr?id={}", ui::urlenc(&id)),
             address,
@@ -479,7 +493,7 @@ async fn service_addr(ctx: Ctx, Query(q): Q, Form(f): F) -> Response {
 // ---------- 사용자 ----------
 
 async fn user(ctx: &Ctx, id: &str) -> Result<Row, UiError> {
-    if !id.starts_with('*') {
+    if !ui::valid_id(id) {
         return Err(UiError("잘못된 사용자 id".into()));
     }
     ctx.one(&format!("user/{id}")).await
