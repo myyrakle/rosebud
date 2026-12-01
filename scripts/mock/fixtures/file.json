@@ -1,0 +1,9 @@
+[
+ {".id": "*1", "name": "flash", "type": "disk", "size": "0", "creation-time": "2026-01-10 08:00:00", "last-modified": "2026-01-10 08:00:00"},
+ {".id": "*2", "name": "flash/auto-before-reset.backup", "type": "backup", "size": "35840", "creation-time": "2026-01-10 08:01:12", "last-modified": "2026-01-10 08:01:12"},
+ {".id": "*3", "name": "ui-202611281030.backup", "type": "backup", "size": "41216", "creation-time": "2026-11-28 10:30:44", "last-modified": "2026-11-28 10:30:44"},
+ {".id": "*4", "name": "ui-202611281029.rsc", "type": "script", "size": "18934", "creation-time": "2026-11-28 10:29:12", "last-modified": "2026-11-28 10:29:12"},
+ {".id": "*5", "name": "pub/readme.txt", "type": ".txt file", "size": "312", "creation-time": "2026-03-02 11:00:00", "last-modified": "2026-03-02 11:00:00"},
+ {".id": "*6", "name": "skins", "type": "directory", "size": "0", "creation-time": "2026-01-10 08:00:00"},
+ {".id": "*7", "name": "monthly-2026-11.backup", "type": "backup", "size": "40960", "creation-time": "2026-11-01 03:00:05"}
+]

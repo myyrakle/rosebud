@@ -1,0 +1,6 @@
+[
+ {".id": "*1", "name": "admin", "group": "full", "address": "", "last-logged-in": "2026-12-01 14:20:51", "disabled": "false", "expired": "false"},
+ {".id": "*2", "name": "netops", "group": "write", "address": "192.168.88.0/24", "last-logged-in": "2026-11-28 09:03:12", "disabled": "false", "expired": "false"},
+ {".id": "*3", "name": "monitor", "group": "read", "address": "10.101.0.0/24", "last-logged-in": "", "disabled": "false", "expired": "false"},
+ {".id": "*4", "name": "backup-bot", "group": "backup", "address": "", "last-logged-in": "2026-11-30 03:00:02", "disabled": "false", "expired": "false"}
+]

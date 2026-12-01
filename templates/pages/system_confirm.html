@@ -1,0 +1,12 @@
+<dialog class="modal">
+  <form class="modal-body" hx-post="{{ action }}" hx-swap="none">
+    <h2>{{ title }}</h2>
+    <p class="desc">{{ message }}</p>
+    <input type="hidden" name="address" value="{{ address }}">
+    <input type="hidden" name="confirmed" value="on">
+    <div class="modal-foot">
+      <button type="button" class="btn outline" data-close>취소</button>
+      <button type="submit" class="btn danger" autofocus>{{ ok }}</button>
+    </div>
+  </form>
+</dialog>

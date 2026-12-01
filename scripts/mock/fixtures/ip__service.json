@@ -1,0 +1,11 @@
+[
+ {".id": "*1", "name": "telnet", "port": "23", "address": "", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*2", "name": "ftp", "port": "21", "address": "", "disabled": "true", "dynamic": "false", "invalid": "false"},
+ {".id": "*3", "name": "www", "port": "80", "address": "192.168.88.0/24,10.101.0.0/24", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*4", "name": "ssh", "port": "22", "address": "192.168.88.0/24", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*5", "name": "www-ssl", "port": "443", "address": "", "disabled": "true", "dynamic": "false", "invalid": "false", "certificate": "none"},
+ {".id": "*6", "name": "api", "port": "8728", "address": "", "disabled": "true", "dynamic": "false", "invalid": "false"},
+ {".id": "*7", "name": "winbox", "port": "8291", "address": "", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*8", "name": "api-ssl", "port": "8729", "address": "", "disabled": "true", "dynamic": "false", "invalid": "false"},
+ {".id": "*9", "name": "btest", "port": "2000", "address": "", "disabled": "false", "dynamic": "true", "invalid": "false"}
+]
