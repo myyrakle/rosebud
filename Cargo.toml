@@ -1,0 +1,30 @@
+[package]
+name = "rosebud"
+version = "0.1.0"
+edition = "2024"
+description = "MikroTik RouterOS 7 관리 화면 — 로컬 또는 RouterOS 컨테이너에서 도는 단일 바이너리"
+license = "MIT"
+repository = "https://github.com/myyrakle/rosebud"
+
+[dependencies]
+axum = "0.8"
+base64 = "0.23"
+bytes = "1"
+getrandom = "0.4"
+percent-encoding = "2"
+reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
+rust-embed = { version = "8", features = ["mime-guess"] }
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+time = { version = "0.3", features = ["formatting"] }
+tokio = { version = "1", features = ["macros", "rt-multi-thread", "net", "fs", "sync", "time", "signal"] }
+webpki-root-certs = "1"
+uuid = { version = "1", features = ["v4"] }
+x25519-dalek = { version = "3", features = ["static_secrets"] }
+
+[profile.release]
+opt-level = "z"
+lto = true
+codegen-units = 1
+strip = true
+panic = "abort"
