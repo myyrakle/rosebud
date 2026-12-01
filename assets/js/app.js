@@ -177,6 +177,43 @@
   }
   localTimes()
 
+  // ---------- 화면 이동 ----------
+  // 라우터 응답을 기다리는 동안 멈춘 것처럼 보이지 않도록, 링크를 누르는 즉시
+  // 메뉴(탭) 선택을 옮기고 본문 자리에 스피너를 띄운다. 실패하면 원래대로 돌린다.
+  var pending = null
+  // 사이드바는 aria-current="page", 탭은 aria-selected="true" 로 선택을 표시한다.
+  function mark(el, on) {
+    if (el.classList.contains('nav-item')) on ? el.setAttribute('aria-current', 'page') : el.removeAttribute('aria-current')
+    else el.setAttribute('aria-selected', String(on))
+  }
+  document.body.addEventListener('htmx:beforeRequest', function (e) {
+    var a = e.detail.elt
+    var content = $('#content')
+    if (!e.detail.boosted || a.tagName !== 'A' || !content) return
+    var group = a.closest('.sidebar-nav, .tabs')
+    var prev = group && group.querySelector('[aria-current=page], [aria-selected=true]')
+    if (group && prev !== a) {
+      if (prev) mark(prev, false)
+      mark(a, true)
+    }
+    content.classList.add('busy')
+    // 응답 전에 다른 링크를 또 누르면 앞 요청은 취소된다(hx-sync). 되돌릴 곳은 처음 선택이다.
+    if (pending && pending.group === group) prev = pending.prev
+    pending = { a: a, group: group, prev: group ? prev : a }
+  })
+  document.body.addEventListener('htmx:afterRequest', function (e) {
+    if (!pending || e.detail.elt !== pending.a) return
+    var p = pending
+    pending = null
+    if (e.detail.successful) return
+    var content = $('#content')
+    if (content) content.classList.remove('busy')
+    if (p.prev !== p.a) {
+      mark(p.a, false)
+      if (p.prev) mark(p.prev, true)
+    }
+  })
+
   // 화면 이동 뒤 모바일 사이드바를 닫는다.
   document.body.addEventListener('htmx:afterSettle', function (e) {
     localTimes(e.target)

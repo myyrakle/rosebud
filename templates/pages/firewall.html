@@ -10,7 +10,7 @@
   </div>
   <p>규칙은 위에서부터 차례로 검사하고, 처음 맞는 규칙의 동작을 따릅니다. 끄면 지우지 않고 잠시 멈춥니다.</p>
 </div>
-<div class="tabs" role="tablist">
+<div class="tabs" role="tablist" hx-sync="this:replace">
   <a role="tab" href="/firewall?tab=filter" aria-selected="{{ tab == "filter" }}">허용·차단 {{ counts[0] }}</a>
   <a role="tab" href="/firewall?tab=nat" aria-selected="{{ tab == "nat" }}">주소 변환 {{ counts[1] }}</a>
   <a role="tab" href="/firewall?tab=mangle" aria-selected="{{ tab == "mangle" }}">표시 규칙 {{ counts[2] }}</a>

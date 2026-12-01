@@ -10,7 +10,7 @@
         <span class="truncate">· {{ shell.board }}</span>
       </div>
     </div>
-    <nav class="sidebar-nav">
+    <nav class="sidebar-nav" hx-sync="this:replace">
       <div class="sidebar-group grid gap-0.5">
         {% for it in shell.nav_main() %}
         <a class="nav-item" href="{{ it.href }}"{% if shell.is_active(it.href) %} aria-current="page"{% endif %}>{{ crate::ui::c::icon(it.icon, "") }}<span>{{ it.label }}</span></a>
