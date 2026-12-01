@@ -1,0 +1,79 @@
+[
+ {
+  ".id": "*20",
+  "chain": "srcnat",
+  "action": "masquerade",
+  "out-interface-list": "WAN",
+  "ipsec-policy": "out,none",
+  "comment": "defconf: masquerade",
+  "disabled": "false",
+  "bytes": "88123004411",
+  "packets": "70123456"
+ },
+ {
+  ".id": "*21",
+  "chain": "srcnat",
+  "action": "src-nat",
+  "src-address": "192.168.88.0/24",
+  "out-interface": "wg0",
+  "to-addresses": "10.10.0.1",
+  "comment": "VPN 출발지 변환",
+  "disabled": "true",
+  "bytes": "0",
+  "packets": "0"
+ },
+ {
+  ".id": "*22",
+  "chain": "dstnat",
+  "action": "dst-nat",
+  "protocol": "tcp",
+  "dst-port": "8080",
+  "in-interface-list": "WAN",
+  "to-addresses": "192.168.88.20",
+  "to-ports": "80",
+  "comment": "NAS 웹",
+  "disabled": "false",
+  "bytes": "120334455",
+  "packets": "230111"
+ },
+ {
+  ".id": "*23",
+  "chain": "dstnat",
+  "action": "dst-nat",
+  "protocol": "udp",
+  "dst-port": "27015",
+  "in-interface-list": "WAN",
+  "to-addresses": "192.168.88.30",
+  "comment": "게임 서버",
+  "disabled": "false",
+  "bytes": "9922010",
+  "packets": "88120"
+ },
+ {
+  ".id": "*24",
+  "chain": "dstnat",
+  "action": "redirect",
+  "protocol": "udp",
+  "dst-port": "53",
+  "in-interface": "bridge",
+  "to-ports": "53",
+  "comment": "DNS 강제",
+  "disabled": "false",
+  "bytes": "4410022",
+  "packets": "60231"
+ },
+ {
+  ".id": "*D2",
+  "chain": "dstnat",
+  "action": "dst-nat",
+  "dst-address": "203.0.113.10",
+  "protocol": "tcp",
+  "dst-port": "443",
+  "to-addresses": "192.168.88.20",
+  "dynamic": "true",
+  "comment": "upnp 192.168.88.20: https",
+  "disabled": "false",
+  "bytes": "20334",
+  "packets": "120"
+ }
+]

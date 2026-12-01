@@ -250,5 +250,41 @@
   "time": "2026-12-01 13:35:03",
   "topics": "system,error,critical",
   "message": "login failure for user admin from 198.51.100.77 via ssh"
+ },
+ {
+  ".id": "*LA0",
+  "time": "2026-12-01 13:36:10",
+  "topics": "script,error",
+  "message": "executing script from 192.0.2.40 failed, please check it manually"
+ },
+ {
+  ".id": "*LA1",
+  "time": "2026-12-01 13:37:22",
+  "topics": "firewall,info",
+  "message": "dns-out output: in:(unknown 0) out:ether1, proto UDP, 192.168.88.1:41234->192.0.2.53:53, len 60"
+ },
+ {
+  ".id": "*LA2",
+  "time": "2026-12-01 13:38:01",
+  "topics": "bridge,info",
+  "message": "bridge: port ether3 learning"
+ },
+ {
+  ".id": "*LA3",
+  "time": "2026-12-01 13:39:40",
+  "topics": "interface,info",
+  "message": "ether5 link down"
+ },
+ {
+  ".id": "*LA4",
+  "time": "2026-12-01 13:40:05",
+  "topics": "interface,info",
+  "message": "ether5 link down [ignoring repeated messages]"
+ },
+ {
+  ".id": "*LA5",
+  "time": "2026-12-01 13:41:15",
+  "topics": "interface,info",
+  "message": "ether5 link down"
  }
 ]

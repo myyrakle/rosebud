@@ -1,0 +1,39 @@
+{% if ch.rules.is_empty() %}
+<div class="card"><div class="empty">규칙 없음</div></div>
+{% else %}
+<div class="card py-0">
+  <div class="divide-y">
+    {% for r in ch.rules %}
+    <div class="flex items-center gap-3 px-4 py-3{% if r.disabled %} opacity-50{% endif %}">
+      <span class="fw-num">{{ r.n }}</span>
+      {{ crate::ui::c::tile(r.icon, r.tile_tone, "", r.verb) }}
+      <div class="min-w-0 flex-1">
+        <div class="flex items-center gap-2 font-medium">
+          {% if let Some(d) = r.defconf %}{{ crate::ui::c::badge("idle", "기본") }}<span class="font-normal text-muted-foreground">{{ d }}</span>
+          {% else if r.comment.is_empty() %}<span class="text-muted-foreground">이름 없음</span>
+          {% else %}{{ r.comment }}{% endif %}
+          {% if r.dynamic %}{{ crate::ui::c::badge("idle", "자동") }}{% endif %}
+        </div>
+        <div class="mt-0.5 text-sm text-muted-foreground">
+          <span class="font-semibold {{ r.verb_cls }}">{{ r.verb }}</span>
+          {% if !r.target.is_empty() %}<span class="font-mono"> → {{ r.target }}</span>{% endif %}
+          <span class="mx-1.5">·</span>{{ r.cond }}
+        </div>
+      </div>
+      <div class="fw-stat" title="{{ r.title }}">
+        <div class="flex items-baseline justify-end gap-1.5"><span class="font-medium text-foreground">{{ r.bytes }}</span><span>{{ r.packets }} 패킷</span></div>
+        <div class="mt-1.5">{{ r.bar }}</div>
+      </div>
+      {% if !r.dynamic %}
+      <div class="flex shrink-0 items-center gap-0.5">
+        <button type="button" class="btn ghost icon-only sm" aria-label="위로" {% if let Some(v) = r.up %}hx-post="/firewall/move" hx-vals="{{ v }}" hx-swap="none"{% else %}disabled{% endif %}>{{ crate::ui::c::icon("arrow-up", "") }}</button>
+        <button type="button" class="btn ghost icon-only sm" aria-label="아래로" {% if let Some(v) = r.down %}hx-post="/firewall/move" hx-vals="{{ v }}" hx-swap="none"{% else %}disabled{% endif %}>{{ crate::ui::c::icon("arrow-down", "") }}</button>
+        <a class="btn ghost icon-only sm" aria-label="편집" href="{{ r.edit }}">{{ crate::ui::c::icon("pencil", "") }}</a>
+        <span class="fw-switch">{{ r.toggle }}</span>
+      </div>
+      {% endif %}
+    </div>
+    {% endfor %}
+  </div>
+</div>
+{% endif %}
