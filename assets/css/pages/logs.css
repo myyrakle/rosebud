@@ -1,0 +1,8 @@
+/* 로그 화면 전용 */
+.logs-q { width: 224px; }
+.tabs > label { height: 28px; padding: 0 12px; display: inline-flex; align-items: center; gap: 6px; border-radius: 6px; font-size: 13px; font-weight: 500; color: var(--muted-foreground); cursor: pointer; }
+.tabs > label:has(input:focus-visible), .chip:has(input:focus-visible) { outline: 2px solid var(--ring); outline-offset: 2px; }
+.chip { cursor: pointer; font-size: 13px; font-weight: 500; }
+.chip:not([aria-pressed=true]) { background: var(--card); }
+.chip .icon { width: 14px; height: 14px; }
+.mb-5 { margin-bottom: 20px; }

@@ -1,0 +1,24 @@
+<div id="logs-body"{% if auto %} hx-get="{{ frag_url }}" hx-trigger="every 5s" hx-swap="outerHTML"{% endif %}>
+  <div class="card mb-5 gap-3 px-5">
+    <div class="flex flex-wrap items-center justify-between gap-2">
+      <h2 class="font-bold">최근 24시간 이벤트</h2>
+      {{ legend }}
+    </div>
+    {{ chart }}
+  </div>
+  <div class="grid min-w-0 grid-cols-1 gap-5">
+    {% for d in days %}
+    <section class="min-w-0">
+      <h2 class="mb-2 text-sm font-semibold">{{ d.label }} <span class="font-normal text-muted-foreground">{{ d.count }}건</span></h2>
+      <div class="card overflow-hidden py-0">
+        <div class="divide-y">{% for l in d.lines %}{{ crate::ui::c::log_row(l, false) }}{% endfor %}</div>
+      </div>
+    </section>
+    {% endfor %}
+    {% if days.is_empty() %}<div class="card"><div class="empty">해당하는 로그 없음</div></div>{% endif %}
+  </div>
+</div>
+{% if oob %}
+<span id="logs-count" class="badge" hx-swap-oob="true">{{ count }}건</span>
+<span id="logs-warn" hx-swap-oob="true">{{ warn_count }}</span>
+{% endif %}

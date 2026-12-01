@@ -1,0 +1,195 @@
+[
+ {
+  ".id": "*D1",
+  "chain": "forward",
+  "action": "passthrough",
+  "comment": "special dummy rule to show fasttrack counters",
+  "dynamic": "true",
+  "disabled": "false",
+  "invalid": "false",
+  "bytes": "98213478123",
+  "packets": "81234567"
+ },
+ {
+  ".id": "*1",
+  "chain": "input",
+  "action": "accept",
+  "connection-state": "established,related,untracked",
+  "comment": "defconf: accept established,related,untracked",
+  "disabled": "false",
+  "bytes": "5832104455",
+  "packets": "9123401"
+ },
+ {
+  ".id": "*2",
+  "chain": "input",
+  "action": "drop",
+  "connection-state": "invalid",
+  "comment": "defconf: drop invalid",
+  "disabled": "false",
+  "bytes": "183224",
+  "packets": "2310"
+ },
+ {
+  ".id": "*3",
+  "chain": "input",
+  "action": "accept",
+  "protocol": "icmp",
+  "comment": "defconf: accept ICMP",
+  "disabled": "false",
+  "bytes": "412032",
+  "packets": "5120"
+ },
+ {
+  ".id": "*4",
+  "chain": "input",
+  "action": "accept",
+  "protocol": "tcp",
+  "dst-port": "22,8291,443",
+  "src-address-list": "admin-allowed",
+  "comment": "관리자 원격 접속",
+  "disabled": "false",
+  "bytes": "23011200",
+  "packets": "41020"
+ },
+ {
+  ".id": "*5",
+  "chain": "input",
+  "action": "accept",
+  "protocol": "udp",
+  "dst-port": "51820",
+  "comment": "WireGuard",
+  "disabled": "false",
+  "bytes": "1820331220",
+  "packets": "2102330"
+ },
+ {
+  ".id": "*6",
+  "chain": "input",
+  "action": "accept",
+  "protocol": "tcp",
+  "dst-port": "80",
+  "in-interface": "ether1",
+  "comment": "임시 웹 관리(사용 안 함)",
+  "disabled": "true",
+  "bytes": "0",
+  "packets": "0"
+ },
+ {
+  ".id": "*7",
+  "chain": "input",
+  "action": "accept",
+  "dst-address": "127.0.0.1",
+  "comment": "defconf: accept to local loopback (for CAPsMAN)",
+  "disabled": "false",
+  "bytes": "0",
+  "packets": "0"
+ },
+ {
+  ".id": "*8",
+  "chain": "input",
+  "action": "drop",
+  "in-interface-list": "!LAN",
+  "comment": "defconf: drop all not coming from LAN",
+  "disabled": "false",
+  "bytes": "71230011",
+  "packets": "981230"
+ },
+ {
+  ".id": "*9",
+  "chain": "forward",
+  "action": "accept",
+  "ipsec-policy": "in,ipsec",
+  "comment": "defconf: accept in ipsec policy",
+  "disabled": "false",
+  "bytes": "0",
+  "packets": "0"
+ },
+ {
+  ".id": "*A",
+  "chain": "forward",
+  "action": "accept",
+  "ipsec-policy": "out,ipsec",
+  "comment": "defconf: accept out ipsec policy",
+  "disabled": "false",
+  "bytes": "0",
+  "packets": "0"
+ },
+ {
+  ".id": "*B",
+  "chain": "forward",
+  "action": "fasttrack-connection",
+  "connection-state": "established,related",
+  "hw-offload": "true",
+  "comment": "defconf: fasttrack",
+  "disabled": "false",
+  "bytes": "98213478123",
+  "packets": "81234567"
+ },
+ {
+  ".id": "*C",
+  "chain": "forward",
+  "action": "accept",
+  "connection-state": "established,related,untracked",
+  "comment": "defconf: accept established,related, untracked",
+  "disabled": "false",
+  "bytes": "1203345566",
+  "packets": "1534001"
+ },
+ {
+  ".id": "*D",
+  "chain": "forward",
+  "action": "drop",
+  "connection-state": "invalid",
+  "comment": "defconf: drop invalid",
+  "disabled": "false",
+  "bytes": "92011",
+  "packets": "803"
+ },
+ {
+  ".id": "*E",
+  "chain": "forward",
+  "action": "drop",
+  "src-address-list": "blocked",
+  "comment": "차단 목록",
+  "disabled": "false",
+  "bytes": "3402111",
+  "packets": "21004"
+ },
+ {
+  ".id": "*F",
+  "chain": "forward",
+  "action": "reject",
+  "protocol": "tcp",
+  "dst-port": "25",
+  "out-interface-list": "WAN",
+  "comment": "",
+  "disabled": "false",
+  "bytes": "12040",
+  "packets": "201"
+ },
+ {
+  ".id": "*10",
+  "chain": "forward",
+  "action": "drop",
+  "connection-state": "new",
+  "connection-nat-state": "!dstnat",
+  "in-interface-list": "WAN",
+  "comment": "defconf: drop all from WAN not DSTNATed",
+  "disabled": "false",
+  "bytes": "8812331",
+  "packets": "120332"
+ },
+ {
+  ".id": "*11",
+  "chain": "output",
+  "action": "log",
+  "protocol": "udp",
+  "dst-port": "53",
+  "log-prefix": "dns-out",
+  "comment": "DNS 질의 기록",
+  "disabled": "true",
+  "bytes": "0",
+  "packets": "0"
+ }
+]
