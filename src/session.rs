@@ -1,5 +1,5 @@
 use std::{
-    collections::HashMap,
+    collections::{HashMap, VecDeque},
     sync::Mutex,
     time::{Duration, Instant},
 };
@@ -24,7 +24,22 @@ pub struct Sessions {
     max: Duration,
     sessions: Mutex<HashMap<String, Session>>,
     attempts: Mutex<HashMap<String, Vec<Instant>>>,
+    /// 세션별 시계열 표본(트래픽·CPU 그래프). (세션, 이름) 마다 화면이 열려 있는 동안 쌓인다.
+    traffic: Mutex<HashMap<(String, &'static str), VecDeque<Sample>>>,
 }
+
+#[derive(Clone, Copy, Debug)]
+pub struct Sample {
+    /// 유닉스 시각(초).
+    pub t: i64,
+    /// 첫째 값(트래픽이면 다운로드, 시스템이면 CPU).
+    pub a: f64,
+    /// 둘째 값(업로드, 메모리).
+    pub b: f64,
+}
+
+/// 그래프에 남기는 표본 수(2초 간격이면 3분).
+pub const SAMPLES: usize = 90;
 
 impl Sessions {
     pub fn new(idle: Duration, max: Duration) -> Self {
@@ -33,6 +48,7 @@ impl Sessions {
             max,
             sessions: Mutex::default(),
             attempts: Mutex::default(),
+            traffic: Mutex::default(),
         }
     }
 
@@ -78,12 +94,39 @@ impl Sessions {
     }
 
     pub fn remove(&self, sid: &str) -> Option<Session> {
+        self.traffic.lock().unwrap().retain(|(s, _), _| s != sid);
         self.sessions.lock().unwrap().remove(sid)
+    }
+
+    /// 표본을 쌓고 지금까지의 표본을 돌려준다. min_gap 초보다 촘촘한 요청(여러 탭)은 마지막 표본을 바꾼다.
+    pub fn push_sample(&self, sid: &str, key: &'static str, s: Sample, min_gap: i64) -> Vec<Sample> {
+        let mut traffic = self.traffic.lock().unwrap();
+        let q = traffic.entry((sid.to_string(), key)).or_default();
+        if q.back().is_some_and(|last| s.t - last.t < min_gap) {
+            q.pop_back();
+        }
+        q.push_back(s);
+        while q.len() > SAMPLES {
+            q.pop_front();
+        }
+        q.iter().copied().collect()
+    }
+
+    pub fn samples(&self, sid: &str, key: &'static str) -> Vec<Sample> {
+        self.traffic
+            .lock()
+            .unwrap()
+            .get(&(sid.to_string(), key))
+            .map(|q| q.iter().copied().collect())
+            .unwrap_or_default()
     }
 
     pub fn sweep(&self) {
         let now = Instant::now();
-        self.sessions.lock().unwrap().retain(|_, s| !self.expired(s, now));
+        let mut sessions = self.sessions.lock().unwrap();
+        sessions.retain(|_, s| !self.expired(s, now));
+        self.traffic.lock().unwrap().retain(|(sid, _), _| sessions.contains_key(sid));
+        drop(sessions);
         self.attempts
             .lock()
             .unwrap()

@@ -1,0 +1,35 @@
+[
+ {
+  ".id": "*51",
+  "chain": "prerouting",
+  "action": "mark-connection",
+  "new-connection-mark": "egress-wan2",
+  "src-address": "192.168.88.220",
+  "passthrough": "yes",
+  "disabled": "false",
+  "bytes": "1234",
+  "packets": "12"
+ },
+ {
+  ".id": "*52",
+  "chain": "prerouting",
+  "action": "mark-connection",
+  "new-connection-mark": "egress-wan3",
+  "src-address": "192.168.88.221",
+  "passthrough": "yes",
+  "disabled": "false",
+  "bytes": "1234",
+  "packets": "12"
+ },
+ {
+  ".id": "*53",
+  "chain": "prerouting",
+  "action": "mark-connection",
+  "new-connection-mark": "egress-wan4",
+  "src-address": "192.168.88.222",
+  "passthrough": "yes",
+  "disabled": "false",
+  "bytes": "1234",
+  "packets": "12"
+ }
+]

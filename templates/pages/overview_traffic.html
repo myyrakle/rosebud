@@ -1,0 +1,9 @@
+<div id="ov-traffic" class="card gap-3 px-5" hx-get="/overview/traffic" hx-trigger="every 2s" hx-swap="outerHTML">
+  <div class="flex flex-wrap items-baseline gap-x-6 gap-y-1">
+    <h2 class="font-bold">트래픽</h2>
+    <span class="flex items-baseline gap-1 text-[13px] text-muted-foreground">{{ crate::ui::c::icon("arrow-down", "size-3.5 self-center text-chart-1") }}<b class="text-lg text-chart-1 tabular-nums">{{ down.0 }}</b>{{ down.1 }}</span>
+    <span class="flex items-baseline gap-1 text-[13px] text-muted-foreground">{{ crate::ui::c::icon("arrow-up", "size-3.5 self-center text-chart-2") }}<b class="text-lg text-chart-2 tabular-nums">{{ up.0 }}</b>{{ up.1 }}</span>
+    <span class="ml-auto text-xs text-muted-foreground">{{ iface }} · 최근 3분</span>
+  </div>
+  {{ chart }}
+</div>

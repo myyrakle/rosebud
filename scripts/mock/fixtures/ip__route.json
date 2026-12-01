@@ -1,0 +1,73 @@
+[
+ {
+  ".id": "*10",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "1.1.1.1",
+  "distance": "1",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default ether1 (prio 1)",
+  "active": "true",
+  "inactive": "false",
+  "disabled": "false",
+  "immediate-gw": "203.0.113.254%ether1",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*11",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "1.0.0.1",
+  "distance": "2",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default wan2 (prio 2)",
+  "active": "false",
+  "inactive": "false",
+  "disabled": "false",
+  "immediate-gw": "",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*12",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "8.8.8.8",
+  "distance": "3",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default wan3 (prio 3)",
+  "active": "false",
+  "inactive": "false",
+  "disabled": "false",
+  "immediate-gw": "",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*13",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "9.9.9.9",
+  "distance": "4",
+  "check-gateway": "ping",
+  "target-scope": "11",
+  "comment": "failover default wan4 (prio 4)",
+  "active": "false",
+  "inactive": "true",
+  "disabled": "false",
+  "immediate-gw": "",
+  "dynamic": "false"
+ },
+ {
+  ".id": "*20",
+  "dst-address": "0.0.0.0/0",
+  "routing-table": "main",
+  "gateway": "203.0.113.254",
+  "distance": "1",
+  "comment": "main",
+  "disabled": "true",
+  "active": "false",
+  "dynamic": "false"
+ }
+]

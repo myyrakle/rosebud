@@ -1,0 +1,56 @@
+[
+ {
+  ".id": "*64",
+  "address": "192.168.88.10",
+  "mac-address": "AA:00:00:00:00:01",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*65",
+  "address": "192.168.88.11",
+  "mac-address": "AA:00:00:00:00:02",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*66",
+  "address": "192.168.88.12",
+  "mac-address": "AA:00:00:00:00:03",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*67",
+  "address": "192.168.88.13",
+  "mac-address": "AA:00:00:00:00:04",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*68",
+  "address": "192.168.88.14",
+  "mac-address": "AA:00:00:00:00:05",
+  "interface": "bridge",
+  "complete": "false",
+  "dynamic": "true",
+  "disabled": "false"
+ },
+ {
+  ".id": "*69",
+  "address": "192.168.88.15",
+  "mac-address": "AA:00:00:00:00:06",
+  "interface": "bridge",
+  "complete": "true",
+  "dynamic": "true",
+  "disabled": "false"
+ }
+]
