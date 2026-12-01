@@ -1,0 +1,10 @@
+/* VPN 화면 */
+.vpn-table { table-layout: fixed; width: 100%; }
+.vpn-table .w-mark { width: 72px; } .vpn-table .w-addr { width: 160px; } .vpn-table .w-seen { width: 128px; }
+.vpn-table .w-traffic { width: 192px; } .vpn-table .w-use { width: 64px; } .vpn-table .w-menu { width: 64px; }
+.vpn-table td.truncate { max-width: 0; }
+.peer-name { display: block; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; text-align: left; font-weight: 500; }
+.peer-name:hover { text-decoration: underline; }
+.menu-items.menu-narrow { min-width: 128px; }
+.wg-conf { overflow: auto; border-radius: 8px; background: var(--muted); padding: 12px; font-family: var(--font-mono); font-size: 12px; line-height: 16px; }
+.vpn-table th.text-right { text-align: right; }

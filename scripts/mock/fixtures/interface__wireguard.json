@@ -16,5 +16,14 @@
   "mtu": "1420",
   "running": "true",
   "disabled": "false"
+ },
+ {
+  ".id": "*w3",
+  "name": "wg-lab",
+  "listen-port": "51822",
+  "public-key": "labAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "mtu": "1420",
+  "running": "false",
+  "disabled": "false"
  }
 ]

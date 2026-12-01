@@ -54,5 +54,13 @@
   "interface": "wg-team",
   "disabled": "false",
   "dynamic": "false"
+ },
+ {
+  ".id": "*43",
+  "address": "10.202.0.1/24",
+  "network": "10.202.0.0",
+  "interface": "wg-lab",
+  "disabled": "false",
+  "dynamic": "false"
  }
 ]

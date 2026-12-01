@@ -98,5 +98,42 @@
   "rx": "3000000",
   "tx": "1000000",
   "disabled": "false"
+ },
+ {
+  ".id": "*P5",
+  "interface": "wg-servers",
+  "name": "",
+  "comment": "",
+  "public-key": "pub5AAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA=",
+  "allowed-address": "10.200.0.15/32",
+  "last-handshake": "5d3h",
+  "rx": "0",
+  "tx": "0",
+  "disabled": "true"
+ },
+ {
+  ".id": "*Q3",
+  "interface": "wg-team",
+  "name": "최유나",
+  "comment": "디자인팀 노트북",
+  "public-key": "team3BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=",
+  "allowed-address": "10.201.0.13/32",
+  "current-endpoint-address": "198.51.100.77",
+  "last-handshake": "2m30s",
+  "rx": "5000000",
+  "tx": "2000000",
+  "disabled": "false"
+ },
+ {
+  ".id": "*Q4",
+  "interface": "wg-team",
+  "name": "",
+  "comment": "외주 개발자",
+  "public-key": "team4BBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBBB=",
+  "allowed-address": "10.201.0.14/32",
+  "last-handshake": "",
+  "rx": "0",
+  "tx": "0",
+  "disabled": "true"
  }
 ]
