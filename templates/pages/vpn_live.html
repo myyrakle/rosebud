@@ -1,0 +1,58 @@
+<div id="vpn-live" hx-get="/vpn/live" hx-trigger="every 10s" hx-swap="outerHTML" hx-disinherit="*">
+<div class="page-head">
+  <div class="row"><h1>VPN</h1>{{ crate::ui::c::badge("", summary().as_str()) }}</div>
+  <p>WireGuard로 밖에서 사무실 내부망에 접속합니다. 최근 3분 안에 신호가 오갔으면 연결된 것으로 봅니다. 피어를 추가하면 접속용 설정 파일을 바로 받을 수 있습니다.</p>
+</div>
+<div class="card gap-3 px-5">
+  <div class="flex flex-wrap items-center justify-between gap-2">
+    <h2 class="font-bold">피어별 데이터</h2>
+    <div class="legend"><span><i style="background:var(--chart-1)"></i>받음</span><span><i style="background:var(--chart-2)"></i>보냄</span></div>
+  </div>
+  {{ bars }}
+</div>
+{% for itf in ifaces %}
+<section class="section">
+  <div class="section-head">
+    <h2><span class="flex items-center gap-2">{% if itf.running %}{{ crate::ui::c::dot("ok") }}{% else %}{{ crate::ui::c::dot("bad") }}{% endif %}{{ itf.name }}</span></h2>
+    <span class="font-mono text-xs text-muted-foreground">{{ itf.net }} · UDP {{ itf.port }}</span>
+    <div class="flex-1"></div>
+    <span class="text-sm text-muted-foreground">{{ itf.online }} / {{ itf.peers.len() }} 연결</span>
+    <button type="button" class="btn outline sm" hx-get="{{ itf.add_url() }}" hx-target="#modal" hx-swap="innerHTML">{{ crate::ui::c::icon("plus", "") }}피어 추가</button>
+  </div>
+  <div class="card py-0">
+    <table class="table vpn-table">
+      <thead><tr>
+        <th class="w-mark"></th><th>이름</th><th class="w-addr">VPN 주소</th><th class="w-seen">마지막 연결</th>
+        <th class="w-addr">접속 위치</th><th class="w-traffic text-right">받음 / 보냄</th><th class="w-use">사용</th><th class="w-menu"></th>
+      </tr></thead>
+      <tbody>
+      {% for p in itf.peers %}
+      <tr{% if p.disabled %} class="opacity-50"{% endif %}>
+        <td>{{ crate::ui::c::peer_mark(p.name, p.hint, p.online, "") }}</td>
+        <td class="min-w-0">
+          <button type="button" class="peer-name" hx-get="/vpn/dialog/edit/{{ p.id }}" hx-target="#modal" hx-swap="innerHTML">{{ p.name }}</button>
+          {% if !p.comment.is_empty() %}<div class="truncate text-xs text-muted-foreground">{{ p.comment }}</div>{% endif %}
+        </td>
+        <td class="truncate font-mono text-xs">{{ p.allowed }}</td>
+        {% if p.seen.is_empty() %}<td class="text-muted-foreground">접속한 적 없음</td>{% else %}<td>{{ p.seen }}</td>{% endif %}
+        <td class="truncate font-mono text-xs text-muted-foreground">{% if p.endpoint.is_empty() %}—{% else %}{{ p.endpoint }}{% endif %}</td>
+        <td class="text-right text-muted-foreground tabular-nums">{{ p.traffic }}</td>
+        <td>{{ crate::ui::c::toggle(!p.disabled, p.toggle_url().as_str(), "aria-label=\"사용\"") }}</td>
+        <td class="text-right">
+          <details class="menu"><summary class="btn ghost icon-only sm" aria-label="더보기">{{ crate::ui::c::icon("ellipsis", "") }}</summary>
+            <div class="menu-items menu-narrow">
+              <button type="button" hx-get="/vpn/dialog/edit/{{ p.id }}" hx-target="#modal" hx-swap="innerHTML">수정</button>
+              <button type="button" class="danger" hx-post="/vpn/delete/{{ p.id }}" hx-swap="none"
+                hx-confirm="{{ p.delete_title() }}" data-confirm-message="이 피어로는 더 이상 VPN에 접속할 수 없습니다." data-confirm-ok="삭제" data-danger>삭제</button>
+            </div>
+          </details>
+        </td>
+      </tr>
+      {% endfor %}
+      </tbody>
+    </table>
+    {% if itf.peers.is_empty() %}<div class="empty">피어 없음</div>{% endif %}
+  </div>
+</section>
+{% endfor %}
+</div>

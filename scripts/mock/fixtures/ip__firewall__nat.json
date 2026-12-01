@@ -1,0 +1,9 @@
+[
+ {".id": "*N1", "chain": "srcnat", "action": "masquerade", "out-interface-list": "WAN", "comment": "인터넷 공유", "bytes": "98765432100", "packets": "123456", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*N2", "chain": "dstnat", "action": "dst-nat", "protocol": "tcp", "dst-port": "8443", "in-interface": "ether1", "to-addresses": "192.168.88.12", "to-ports": "443", "comment": "빌드 서버 웹", "bytes": "734003200", "packets": "51234", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*N3", "chain": "dstnat", "action": "dst-nat", "protocol": "tcp", "dst-port": "2222", "dst-address-type": "local", "to-addresses": "192.168.88.12", "to-ports": "22", "comment": "빌드 서버 SSH", "bytes": "52428800", "packets": "8120", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*N4", "chain": "dstnat", "action": "dst-nat", "protocol": "udp", "dst-port": "27015", "in-interface": "wan2", "to-addresses": "192.168.88.14", "comment": "게임 서버", "bytes": "0", "packets": "0", "disabled": "true", "dynamic": "false", "invalid": "false"},
+ {".id": "*N5", "chain": "dstnat", "action": "dst-nat", "protocol": "tcp", "dst-port": "8080", "in-interface-list": "WAN", "src-address": "198.51.100.0/24", "to-addresses": "192.168.88.10", "to-ports": "80", "comment": "", "bytes": "1048576", "packets": "900", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*N6", "chain": "dstnat", "action": "dst-nat", "protocol": "tcp", "dst-port": "80", "src-address": "192.168.88.0/24", "dst-address": "203.0.113.10", "to-addresses": "192.168.88.13", "to-ports": "80", "comment": "프린터 관리(내부)", "bytes": "2048", "packets": "12", "disabled": "false", "dynamic": "false", "invalid": "false"},
+ {".id": "*N7", "chain": "dstnat", "action": "dst-nat", "to-addresses": "192.168.88.15", "comment": "DMZ", "bytes": "0", "packets": "0", "disabled": "false", "dynamic": "false", "invalid": "false"}
+]
