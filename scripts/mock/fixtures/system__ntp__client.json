@@ -1,0 +1,11 @@
+{
+ "enabled": "true",
+ "mode": "unicast",
+ "servers": "time.cloudflare.com,pool.ntp.org",
+ "vrf": "main",
+ "freq-drift": "-3.214 PPM",
+ "status": "synchronized",
+ "synced-server": "time.cloudflare.com",
+ "synced-stratum": "3",
+ "system-offset": "-0.412 ms"
+}

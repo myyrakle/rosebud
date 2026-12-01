@@ -1,0 +1,47 @@
+[
+ {
+  ".id": "*2000010",
+  "name": "all",
+  "builtin": "true",
+  "dynamic": "true",
+  "include": "",
+  "exclude": "",
+  "comment": "contains all interfaces"
+ },
+ {
+  ".id": "*2000011",
+  "name": "none",
+  "builtin": "true",
+  "dynamic": "true",
+  "include": "",
+  "exclude": "",
+  "comment": "contains no interfaces"
+ },
+ {
+  ".id": "*1",
+  "name": "WAN",
+  "builtin": "false",
+  "dynamic": "false",
+  "include": "",
+  "exclude": "",
+  "comment": "defconf"
+ },
+ {
+  ".id": "*2",
+  "name": "LAN",
+  "builtin": "false",
+  "dynamic": "false",
+  "include": "",
+  "exclude": "",
+  "comment": "defconf"
+ },
+ {
+  ".id": "*3",
+  "name": "VPN",
+  "builtin": "false",
+  "dynamic": "false",
+  "include": "",
+  "exclude": "",
+  "comment": ""
+ }
+]

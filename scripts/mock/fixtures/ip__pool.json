@@ -1,0 +1,32 @@
+[
+ {
+  ".id": "*1",
+  "name": "default-dhcp",
+  "ranges": "192.168.88.10-192.168.88.199",
+  "next-pool": "",
+  "used": "6",
+  "available": "184",
+  "total": "190",
+  "comment": ""
+ },
+ {
+  ".id": "*2",
+  "name": "guest-pool",
+  "ranges": "192.168.90.10-192.168.90.250",
+  "next-pool": "",
+  "used": "0",
+  "available": "241",
+  "total": "241",
+  "comment": "손님 와이파이"
+ },
+ {
+  ".id": "*3",
+  "name": "vpn-pool",
+  "ranges": "10.200.0.100-10.200.0.150,10.200.0.200-10.200.0.220",
+  "next-pool": "default-dhcp",
+  "used": "2",
+  "available": "70",
+  "total": "72",
+  "comment": "VPN 접속자"
+ }
+]

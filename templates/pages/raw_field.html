@@ -1,0 +1,60 @@
+<div class="frow" data-key="{{ key }}" data-rank="{{ rank }}"{% if orig.is_none() %} data-added{% endif %}>
+  <div class="min-w-0">
+    <div class="flex items-center gap-1.5">
+      <label for="{{ id }}" class="text-sm font-medium">{{ label }}</label>
+      <span class="chg-dot"></span>
+      {% if removable %}
+      <button type="button" class="ml-auto text-muted-foreground frow-x" aria-label="필드 빼기" title="필드 빼기"
+        hx-post="/raw/field" hx-vals='{"remove":"{{ key }}"}' hx-target="closest .frow" hx-swap="delete">{{ crate::ui::c::icon("x", "size-3.5") }}</button>
+      {% endif %}
+    </div>
+    {% if !hint.is_empty() %}<div class="mt-0.5 text-xs leading-snug text-muted-foreground">{{ hint }}</div>{% endif %}
+    <div class="mt-0.5 font-mono text-[10px] text-faint2">{{ key }}</div>
+  </div>
+  <div class="min-w-0">
+  {% if let Some(s) = show %}
+    <div class="break-all py-1.5 font-mono text-xs">{{ s }}</div>
+  {% else %}
+    <input type="hidden" name="k" value="{{ key }}">
+    {% if let Some(o) = orig %}<input type="hidden" name="o:{{ key }}" value="{{ o }}">{% endif %}
+    {% if kind == "disabled" %}
+    <div class="boolctl flex items-center gap-2" style="height:32px">
+      <label class="switch"><input type="checkbox" id="{{ id }}" name="v:{{ key }}" value="on"{% if is_on() %} checked{% endif %}><span></span></label>
+      <span class="text-sm on-t text-foreground">사용 중</span><span class="text-sm off-t text-warn">멈춤</span>
+    </div>
+    {% elif kind == "bool" %}
+    <div class="boolctl flex items-center gap-2" style="height:32px">
+      <label class="switch"><input type="checkbox" id="{{ id }}" name="v:{{ key }}" value="on"{% if is_on() %} checked{% endif %}><span></span></label>
+      <span class="text-sm text-muted-foreground on-t">예</span><span class="text-sm text-muted-foreground off-t">아니오</span>
+    </div>
+    {% elif kind == "flags" %}
+    <div id="{{ id }}" class="flagctl grid gap-1.5"{% if neg %} data-neg{% endif %}>
+      <div class="flex flex-wrap gap-1.5">
+        {% for o in options %}
+        <label class="flag" title="{{ o.desc }}"><input type="checkbox" name="v:{{ key }}" value="{{ o.value }}" data-label="{{ o.label }}" data-desc="{{ o.desc }}"{% if o.selected %} checked{% endif %}>{{ o.label }}</label>
+        {% endfor %}
+      </div>
+      <div class="text-xs text-muted-foreground" data-flags-summary>{{ flags_summary() }}</div>
+    </div>
+    {% elif kind == "enum" %}
+    <div class="grid gap-1">
+      <select class="select" id="{{ id }}" name="v:{{ key }}" data-enum>
+        {% for o in options %}
+        <option value="{{ o.value }}" data-desc="{{ o.desc }}"{% if o.selected %} selected{% endif %}>{{ o.label }}{% if !o.value.is_empty() && o.value != o.label %} · {{ o.value }}{% endif %}</option>
+        {% endfor %}
+      </select>
+      <div class="text-xs text-muted-foreground" data-enum-desc>{{ enum_desc() }}</div>
+    </div>
+    {% elif kind == "longtext" %}
+    <textarea class="textarea" id="{{ id }}" name="v:{{ key }}" rows="5">{{ value }}</textarea>
+    {% else %}
+    <div class="flex items-center gap-2">
+      <input class="input{% if !plain %} font-mono text-[13px]{% endif %}" id="{{ id }}" name="v:{{ key }}" value="{{ value }}" autocomplete="off"
+        type="{% if kind == "secret" %}password{% else %}text{% endif %}"{% if kind == "secret" %} placeholder="바꿀 때만 입력"{% endif %}{% if !suggestions.is_empty() %} list="{{ id }}_dl"{% endif %} data-dur>
+      {% if !suggestions.is_empty() %}<datalist id="{{ id }}_dl">{% for s in suggestions %}<option value="{{ s }}"></option>{% endfor %}</datalist>{% endif %}
+      <span class="shrink-0 text-xs text-muted-foreground" data-dur-out>{% if !dur.is_empty() %}= {{ dur }}{% endif %}</span>
+    </div>
+    {% endif %}
+  {% endif %}
+  </div>
+</div>

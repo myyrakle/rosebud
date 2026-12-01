@@ -1,0 +1,27 @@
+[
+ {
+  ".id": "*1",
+  "interface": "ether2,bridge",
+  "address": "192.168.88.2",
+  "mac-address": "48:A9:8A:00:10:01",
+  "identity": "office-switch",
+  "platform": "MikroTik",
+  "version": "7.16.1 (stable)",
+  "board": "CRS326-24G-2S+",
+  "uptime": "12d4h",
+  "discovered-by": "cdp,lldp,mndp",
+  "system-caps": "bridge,router",
+  "system-caps-enabled": "bridge,router"
+ },
+ {
+  ".id": "*2",
+  "interface": "ether3,bridge",
+  "address": "192.168.88.3",
+  "mac-address": "AA:00:00:00:20:01",
+  "identity": "ap-lobby",
+  "platform": "",
+  "discovered-by": "lldp",
+  "system-caps": "wlan-ap",
+  "system-caps-enabled": "wlan-ap"
+ }
+]
