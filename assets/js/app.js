@@ -111,7 +111,12 @@
     $('#confirm-typed-label', d).textContent = typed ? '“' + typed + '” 입력' : ''
     ok.disabled = !!typed
     typedInput.oninput = function () { ok.disabled = typedInput.value.trim() !== typed }
-    ok.onclick = function () { d.close(); e.detail.issueRequest(true) }
+    var confirmed = false
+    ok.onclick = function () { confirmed = true; d.close(); e.detail.issueRequest(true) }
+    // 스위치(체크박스)는 누르는 순간 바뀌므로, 취소하면 원래대로 돌린다.
+    d.addEventListener('close', function () {
+      if (!confirmed && elt.type === 'checkbox') elt.checked = !elt.checked
+    }, { once: true })
     d.showModal()
     if (typed) typedInput.focus()
   })

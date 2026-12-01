@@ -147,7 +147,7 @@ fn rule_views(tab: &str, table: &str, rules: &[&Row]) -> Vec<RuleView> {
             let lockout = on && r.s("chain") == "input" && r.s("action") == "accept";
             let extra = if lockout {
                 format!(
-                    r#"hx-confirm="{}" data-confirm-message="라우터로 들어오는 접속을 허용하던 규칙입니다. 끄면 이 화면에서 라우터에 접속하지 못할 수 있습니다." data-confirm-ok="끄기" data-danger data-revert"#,
+                    r#"hx-confirm="{}" data-confirm-message="라우터로 들어오는 접속을 허용하던 규칙입니다. 끄면 이 화면에서 라우터에 접속하지 못할 수 있습니다." data-confirm-ok="끄기" data-danger"#,
                     ui::esc(&format!("{} 끄기", name_of(r)))
                 )
             } else {
