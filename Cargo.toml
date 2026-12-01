@@ -13,9 +13,11 @@ base64 = "0.23"
 bytes = "1"
 getrandom = "0.4"
 percent-encoding = "2"
-regex = "1"
-reqwest = { version = "0.13", default-features = false, features = ["rustls"] }
-rust-embed = { version = "8", features = ["mime-guess"] }
+regex-lite = "0.1"
+reqwest = { version = "0.13", default-features = false, features = ["rustls-no-provider"] }
+rustls = { version = "0.23", default-features = false, features = ["ring", "std", "tls12"] }
+rust-embed = { version = "8", features = ["mime-guess", "compression"] }
+tower-http = { version = "0.6", default-features = false, features = ["compression-gzip"] }
 serde = { version = "1", features = ["derive"] }
 serde_json = { version = "1", features = ["preserve_order"] }
 time = { version = "0.3", features = ["formatting"] }

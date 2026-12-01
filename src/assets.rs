@@ -27,12 +27,8 @@ pub async fn serve(Path(path): Path<String>, headers: HeaderMap) -> Response {
     if mime.starts_with("text/") || mime == "application/javascript" || mime == "image/svg+xml" {
         mime.push_str("; charset=utf-8");
     }
-    // 폰트는 내용이 바뀌지 않는다. 나머지는 매번 ETag 로 확인한다.
-    let cache = if path.starts_with("fonts/") {
-        "public, max-age=31536000, immutable"
-    } else {
-        "no-cache"
-    };
+    // 매번 ETag 로 확인한다(바뀌지 않았으면 304).
+    let cache = "no-cache";
     let mut res = file.data.into_owned().into_response();
     let h = res.headers_mut();
     h.insert(

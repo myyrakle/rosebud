@@ -2,7 +2,7 @@
 
 use std::sync::LazyLock;
 
-use regex::Regex;
+use regex_lite::Regex;
 
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]
 pub enum Kind {
@@ -19,39 +19,7 @@ pub enum Kind {
     Unknown,
 }
 
-pub const ALL: [Kind; 11] = [
-    Kind::Laptop,
-    Kind::Desktop,
-    Kind::Server,
-    Kind::Container,
-    Kind::Phone,
-    Kind::Tablet,
-    Kind::Tv,
-    Kind::Ap,
-    Kind::Printer,
-    Kind::Network,
-    Kind::Unknown,
-];
-
 impl Kind {
-    pub fn key(self) -> &'static str {
-        match self {
-            Kind::Laptop => "laptop",
-            Kind::Desktop => "desktop",
-            Kind::Server => "server",
-            Kind::Container => "container",
-            Kind::Phone => "phone",
-            Kind::Tablet => "tablet",
-            Kind::Tv => "tv",
-            Kind::Ap => "ap",
-            Kind::Printer => "printer",
-            Kind::Network => "network",
-            Kind::Unknown => "unknown",
-        }
-    }
-    pub fn from_key(k: &str) -> Kind {
-        ALL.into_iter().find(|x| x.key() == k).unwrap_or(Kind::Unknown)
-    }
     pub fn label(self) -> &'static str {
         match self {
             Kind::Laptop => "노트북",

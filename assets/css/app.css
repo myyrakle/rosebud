@@ -2,16 +2,6 @@
    - 토큰(:root / .dark) → 컴포넌트(.card, .btn …) → 유틸리티(Tailwind 와 같은 이름의 작은 부분집합) 순서.
    - 유틸리티는 화면에서 실제로 쓰는 것만 둔다. 페이지 전용 스타일은 assets/css/pages/<page>.css. */
 
-@import url(/static/fonts/pretendard.css);
-
-@font-face {
-  font-family: 'JetBrains Mono Variable';
-  font-style: normal;
-  font-display: swap;
-  font-weight: 100 800;
-  src: url(/static/fonts/jetbrains-mono-latin-wght-normal.woff2) format('woff2-variations');
-}
-
 :root {
   --background: #F4F5F7; --foreground: #111827; --card: #FFFFFF; --popover: #FFFFFF;
   --primary: #2563EB; --primary-foreground: #FFFFFF; --secondary: #EEF0F3; --muted: #F1F3F6; --muted-foreground: #6B7280;
@@ -23,8 +13,9 @@
   --ok: #16A34A; --ok-soft: #E7F6EC; --warn: #D97706; --warn-soft: #FDF3E2; --bad: #DC2626; --bad-soft: #FDECEC;
   --shadow-card: 0 1px 2px rgb(16 24 40 / 0.04), 0 4px 12px rgb(16 24 40 / 0.04);
   --shadow-pop: 0 10px 30px rgb(16 24 40 / 0.14);
-  --font-sans: 'Pretendard Variable', Pretendard, -apple-system, system-ui, sans-serif;
-  --font-mono: 'JetBrains Mono Variable', ui-monospace, monospace;
+  /* 글꼴 파일을 넣지 않고 OS 글꼴을 쓴다(바이너리를 가볍게). 한글은 맥 Apple SD Gothic Neo, 윈도 맑은 고딕, 리눅스 Noto Sans KR. */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', system-ui, sans-serif;
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, Consolas, 'Liberation Mono', monospace;
   color-scheme: light;
 }
 .dark {

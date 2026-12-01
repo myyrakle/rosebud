@@ -17,6 +17,7 @@ pub enum Kind {
     Password,
     /// (값, 이름)
     Select(Vec<(String, String)>),
+    #[allow(dead_code)] // 입력 창 빌더의 한 종류(템플릿이 처리한다)
     Textarea(u32),
     Toggle,
 }
@@ -56,6 +57,7 @@ impl Field {
             ..Field::text(name, label, value)
         }
     }
+    #[allow(dead_code)]
     pub fn textarea(name: &str, label: &str, value: &str, rows: u32) -> Self {
         Field {
             kind: Kind::Textarea(rows),
@@ -80,6 +82,7 @@ impl Field {
         self.placeholder = p.into();
         self
     }
+    #[allow(dead_code)]
     pub fn hint(mut self, h: &str) -> Self {
         self.hint = h.into();
         self

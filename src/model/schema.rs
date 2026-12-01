@@ -3,7 +3,7 @@
 
 use std::{borrow::Cow, cmp::Ordering, collections::HashMap, sync::LazyLock};
 
-use regex::Regex;
+use regex_lite::Regex;
 
 /// 입력 방식.
 #[derive(Clone, Copy, Debug, PartialEq, Eq)]

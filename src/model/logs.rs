@@ -2,7 +2,7 @@
 
 use std::sync::LazyLock;
 
-use regex::{Captures, Regex};
+use regex_lite::{Captures, Regex};
 
 use super::{Row, RowExt, Tone};
 
@@ -187,7 +187,6 @@ fn cat_label(t: &str) -> Option<&'static str> {
 
 /// 로그 줄 하나를 그릴 때 필요한 값.
 pub struct Line {
-    pub id: String,
     pub tone: Tone,
     /// 분류 아이콘(없으면 점).
     pub icon: Option<&'static str>,
@@ -221,7 +220,6 @@ impl Line {
         let msg = l.s("message");
         let translated = translate(msg);
         Line {
-            id: l.id().to_string(),
             tone: level(topics),
             icon: category.map(|c| c.2),
             category: category.map(|c| c.1).or_else(|| cat_label(cat)).unwrap_or("").to_string(),

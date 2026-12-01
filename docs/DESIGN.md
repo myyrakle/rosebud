@@ -21,8 +21,8 @@
 - 하드코딩 색(`emerald-500` 등)을 쓰지 않는다. 다크 테마가 어긋난다.
 
 ## Type
-- 본문·제목: Pretendard Variable(패키지 `pretendard`, 앱에 포함).
-- 측정값·주소: JetBrains Mono Variable(`@fontsource-variable/jetbrains-mono`)과 `tabular-nums`. 측정값·IP·MAC·키에만 쓰고 일반 문구에는 쓰지 않는다.
+- 본문·제목: OS 기본 글꼴(맥 Apple SD Gothic Neo, 윈도 맑은 고딕, 리눅스 Noto Sans KR). 글꼴 파일은 넣지 않는다(바이너리를 가볍게).
+- 측정값·주소: OS 고정폭 글꼴(`ui-monospace`, SF Mono, Menlo, Consolas)과 `tabular-nums`. 측정값·IP·MAC·키에만 쓰고 일반 문구에는 쓰지 않는다.
 - 페이지 제목 `text-2xl font-bold`, 섹션 제목 `text-base font-bold`, 본문 14px.
 
 ## Surfaces

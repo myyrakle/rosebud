@@ -115,22 +115,6 @@ pub fn bar(value: impl Borrow<f64>, max: impl Borrow<f64>, log: impl Borrow<bool
     ))
 }
 
-/// 사용률 막대(CPU·메모리 등).
-pub fn meter(value: impl Borrow<f64>, warn: f64, bad: f64) -> Raw {
-    let value = *value.borrow();
-    let cls = if value >= bad {
-        "bad"
-    } else if value >= warn {
-        "warn"
-    } else {
-        ""
-    };
-    Raw(format!(
-        r#"<div class="meter {cls}"><div style="width:{:.0}%"></div></div>"#,
-        value.clamp(0.0, 100.0)
-    ))
-}
-
 /// 여러 값의 비율 막대. parts: (이름, 값, 색).
 pub fn segbar(parts: &[(String, f64, String)]) -> Raw {
     let total: f64 = parts.iter().map(|p| p.1).sum::<f64>().max(1.0);
@@ -183,12 +167,6 @@ pub fn logo(class: &str) -> Raw {
     Raw(format!(
         r#"<svg class="{class}" viewBox="0 0 258.95 44.62" fill="currentColor" role="img" aria-label="MikroTik">{}{}</svg>"#,
         LOGO_TEXT, LOGO_SYMBOL
-    ))
-}
-
-pub fn symbol(class: &str) -> Raw {
-    Raw(format!(
-        r#"<svg class="{class}" viewBox="0 0 41.83 44.62" fill="currentColor" role="img" aria-label="MikroTik">{LOGO_SYMBOL}</svg>"#
     ))
 }
 

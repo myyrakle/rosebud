@@ -1,14 +1,11 @@
 mod assets;
 mod config;
 mod journal;
-// 공용 모델·화면 부품: 옮기는 중인 화면이 쓸 항목까지 미리 둔다(모든 화면이 옮겨지면 이 허용을 뺀다).
-#[allow(dead_code)]
 mod model;
 mod ops;
 mod pages;
 mod router;
 mod session;
-#[allow(dead_code)]
 mod ui;
 
 use std::{net::SocketAddr, sync::Arc, time::Duration};
@@ -36,6 +33,8 @@ pub struct AppState {
 
 #[tokio::main]
 async fn main() {
+    // TLS 암호 구현은 ring 하나만 쓴다(aws-lc 보다 바이너리가 작다).
+    let _ = rustls::crypto::ring::default_provider().install_default();
     let cfg = Config::load();
     let journal = Journal::open(&cfg.data_dir).unwrap_or_else(|e| panic!("DATA_DIR({}) 를 쓸 수 없음: {e}", cfg.data_dir.display()));
     let extra_ca = cfg.router_ca_file.as_ref().map(|path| {
@@ -63,6 +62,7 @@ async fn main() {
         .route("/static/{*path}", get(assets::serve))
         .merge(pages::routes())
         .layer(middleware::from_fn(security_headers))
+        .layer(tower_http::compression::CompressionLayer::new())
         .layer(DefaultBodyLimit::max(1_000_000))
         .with_state(state.clone());
 

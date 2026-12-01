@@ -110,7 +110,6 @@ pub struct Ctx {
     pub state: Arc<AppState>,
     pub sid: String,
     pub session: Session,
-    pub htmx: bool,
 }
 
 fn cookie(headers: &HeaderMap, name: &str) -> Option<String> {
@@ -157,7 +156,6 @@ impl FromRequestParts<Arc<AppState>> for Ctx {
             state: state.clone(),
             sid,
             session,
-            htmx,
         })
     }
 }
